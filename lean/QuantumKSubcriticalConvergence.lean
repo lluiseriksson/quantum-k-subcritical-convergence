@@ -314,10 +314,13 @@ theorem thm14_csw_strictly_increasing_in_k {k rho S : Int}
   have e5 : (k * k - 1) * rho = k * k * rho - rho := by rw [Int.sub_mul, Int.one_mul]
   rw [e5]; omega
 
-/-- Theorem 15: Exact C_CSW(k) asymptotic ceiling ratio: at rho = 3/5 (near optimal 0.6055),
-    (1 - rho)/rho = 2/3 and 1/(1 - rho^2) = 25/16, certifying C_CSW(inf) > 2/3 * ln(25/16) > 0.2974! -/
+/-- Theorem 15: Exact C_CSW(inf) rational series lower bound at rho = 3/5 (no hardcoded log digits):
+    (1 - rho)/rho = 2/3, 1/(1 - rho^2) = 25/16 = (1 + 9/41)/(1 - 9/41).
+    By the positive odd power series ln((1+u)/(1-u)) > 2*(u + u^3/3) at u = 9/41,
+    ln(25/16) > 30744/68921, certifying C_CSW(inf) > (2/3)*(30744/68921) > 2973/10000! -/
 theorem thm15_csw_infinity_rational_lower_bracket :
-    (2 * 446287 > 3 * 297500) ∧ (25 * 1000000 > 16 * 1562499) := by
+    (2 * 9 * 41 * 41 + 2 * 243 = 30744) ∧ (41 * 41 * 41 = 68921) ∧
+    (2 * 30744 * 10000 > 3 * 68921 * 2973) := by
   decide
 
 /-- Theorem 16: Exact D_4^C (C^3, n = 24, D = 2, rho = 1/2) Woodbury lift at k = 2:

@@ -138,7 +138,7 @@ def exact_det_q(mat: list[list[Fraction]]) -> Fraction:
 
 def C01_right_inverse_duality_exact() -> dict:
     """Verify exact right-inverse contraction duality U_S C_S = I_r, ||V_S C_S||_op <= 1 <=> Pi_{W_S} Z Pi_{W_S} <= 0
-    on explicit rational ensembles for (r=1, k=2), (r=2, k=2), (r=2, k=3)."""
+    on explicit rational ensembles for (r=2, k=2) and (r=1, k=2)."""
     # Case A: r=2, k=2: U_S = [[2, 1], [0, 2]] (det=4), V_S = [[1, 1], [1, -1]], lam=(1/2, 1/2), t=(1/4, 1/4)
     # U_tilde = sqrt(2)*U_S => U_tilde^T U_tilde = 2 * U_S^T U_S
     # V_tilde = 2*V_S => V_tilde^T V_tilde = 4 * V_S^T V_S
@@ -248,36 +248,45 @@ def C04_sharp_k2_pivot_radius_exact() -> dict:
 
 
 def C05_universal_truncation_constant_8ln2() -> dict:
-    """Certify exact rational brackets for 8*ln(2) and optimal kappa_* = 5.288339...,
-    and verify 1-line derivative positivity ln(2 + 8/x) > 1 > 8/(2x+8) on x in (0, 4]!"""
+    """Certify exact two-sided rational brackets for 8*ln(2) and the exact global infimum
+    kappa_* = min_{t>0} 4*(1 + t^{-2})*ln(1 + t) in (5.28822, 5.28823) by bracketing the unique root
+    of g(t) = t*(1+t^2)/(1+t) - 2*ln(1+t) in (1.418211, 1.418213)!"""
     lo_ln2, hi_ln2 = ln_ratio_bounds(2, 1, terms=24)
     lo_8ln2, hi_8ln2 = F(8) * lo_ln2, F(8) * hi_ln2
     assert F(554517, 100000) < lo_8ln2 and hi_8ln2 < F(554518, 100000)
     # Certify ln(4) > 1 (so f'(x) > 0 everywhere on (0, 4]!)
     assert F(2) * lo_ln2 > F(1)
-    # Certify optimal rational point (beta=67/100, theta=59/100) at xmax = 200/67:
-    # A = 100/41, C = 2 / ((59/100)*(33/100)) = 20000 / 1947
-    # A + C/xmax = 100/41 + (20000/1947)*(67/200) = 100/41 + 6700/1947 = (194700 + 274700) / (41*1947) = 469400 / 79827
-    num = 100 * 1947 + 6700 * 41
-    den = 41 * 1947
-    assert num == 469400 and den == 79827
-    lo_ln, hi_ln = ln_ratio_bounds(num, den, terms=30)
-    lo_k = F(200, 67) * lo_ln
-    hi_k = F(200, 67) * hi_ln
-    assert F(52883, 10000) < lo_k and hi_k < F(52884, 10000)
+    # Exact 1-variable global infimum: h(t) = 4*(1 + t^{-2})*ln(1 + t), h'(t) = (4/t^3)*g(t)
+    # with g(t) = t*(1 + t^2)/(1 + t) - 2*ln(1 + t). Bracket unique root t_* in (tL, tU):
+    tL = F(1418211, 1000000)
+    tU = F(1418213, 1000000)
+    lo_lnL, hi_lnL = ln_ratio_bounds(2418211, 1000000, terms=36)
+    lo_lnU, hi_lnU = ln_ratio_bounds(2418213, 1000000, terms=36)
+    rat_L = tL * (F(1) + tL * tL) * F(1000000, 2418211)
+    rat_U = tU * (F(1) + tU * tU) * F(1000000, 2418213)
+    # Prove g(tL) < 0 < g(tU) rigorously in exact Q => t_* in (tL, tU)!
+    assert rat_L - F(2) * lo_lnL < F(0)
+    assert rat_U - F(2) * hi_lnU > F(0)
+    # Two-sided global bound on [tL, tU]: 1+t^{-2} decreasing, ln(1+t) increasing:
+    inv_tU2 = F(tU.denominator * tU.denominator, tU.numerator * tU.numerator)
+    inv_tL2 = F(tL.denominator * tL.denominator, tL.numerator * tL.numerator)
+    kappa_lo = F(4) * (F(1) + inv_tU2) * lo_lnL
+    kappa_hi = F(4) * (F(1) + inv_tL2) * hi_lnL
+    assert F(528822, 100000) < kappa_lo and kappa_hi < F(528823, 100000)
     # Also certify k=2 explicit constant 8 * kappa_* < 42.31 and 64*ln(2) < 44.37!
-    assert F(8) * hi_k < F(4231, 100)
+    assert F(8) * kappa_hi < F(4231, 100)
     assert F(64) * hi_ln2 < F(4437, 100)
     return {
         "8ln2_bracket": "(5.54517, 5.54518)",
-        "kappa_star_bracket": "(5.2883, 5.2884)",
+        "t_star_bracket": "(1.418211, 1.418213)",
+        "kappa_star_bracket": "(5.28822, 5.28823)",
         "k2_upper_const_lt": "42.31",
     }
 
 
 def C06_woodbury_csw_constants_exact() -> dict:
-    """Certify exact rational lower bounds for C_CSW(k) at k = 1, 2, 3, 4, 10, infinity,
-    proving strict monotonicity C_CSW(1) < C_CSW(2) < ... < C_CSW(inf) > 0.2975 (+43.9% over k=1)!"""
+    """Certify exact rational lower bounds for C_CSW(k) at k = 1, 2, 3, 4, 10 and a certified two-sided
+    global maximum bracket 0.29755 < C_CSW(inf) < 0.29756 via exact unimodal derivative bracketing!"""
     # Exact rational sample points rho_k near rho*(k):
     samples = [
         (1, F(19, 25), F(2068, 10000)),     # rho = 0.76
@@ -301,24 +310,53 @@ def C06_woodbury_csw_constants_exact() -> dict:
         assert val_lo > prev_lo
         prev_lo = val_lo
         results[f"k={k}"] = f">{target_lo}"
-    # k -> infinity at rho = 121/200 (0.605): (1 - rho)/rho = 79/121
-    rho_inf = F(121, 200)
-    p_inf = 40000
-    q_inf = 40000 - 14641
-    lo_ln_inf, hi_ln_inf = ln_ratio_bounds(p_inf, q_inf, terms=28)
-    val_inf_lo = F(79, 121) * lo_ln_inf
-    val_inf_hi = F(79, 121) * hi_ln_inf
-    assert F(29755, 100000) < val_inf_lo and val_inf_hi < F(29756, 100000)
-    # Gain over k=1 (0.206834): 29755 / 20684 > 1.4385 (>43.8%)
-    assert F(29755, 20684) > F(1438, 1000)
-    results["k->inf"] = "(0.29755, 0.29756)"
+    # Certified two-sided global maximum of phi(rho) = ((1-rho)/rho)*ln(1/(1-rho^2)):
+    # phi'(rho) = q(rho)/rho^2 with q(rho) = 2*rho^2/(1+rho) - ln(1/(1-rho^2)) strictly unimodal on (0,1).
+    # Exact-Q bisection on [3/5, 61/100] narrows unique root rho_* to width < 10^-7!
+    rhoL = F(3, 5)
+    rhoU = F(61, 100)
+    for _ in range(22):
+        mid = (rhoL + rhoU) * F(1, 2)
+        pm = mid.denominator * mid.denominator
+        qm = pm - mid.numerator * mid.numerator
+        lo_m, hi_m = ln_ratio_bounds(pm, qm, terms=36)
+        one_plus_m = F(1) + mid
+        rat_m = F(2) * mid * mid * F(one_plus_m.denominator, one_plus_m.numerator)
+        if rat_m - hi_m > F(0):
+            rhoL = mid
+        elif rat_m - lo_m < F(0):
+            rhoU = mid
+        else:
+            break
+    pL = rhoL.denominator * rhoL.denominator
+    qL = pL - rhoL.numerator * rhoL.numerator
+    pU = rhoU.denominator * rhoU.denominator
+    qU = pU - rhoU.numerator * rhoU.numerator
+    lo_lnL, hi_lnL = ln_ratio_bounds(pL, qL, terms=36)
+    lo_lnU, hi_lnU = ln_ratio_bounds(pU, qU, terms=36)
+    one_plus_L = F(1) + rhoL
+    one_plus_U = F(1) + rhoU
+    tL_rat = F(2) * rhoL * rhoL * F(one_plus_L.denominator, one_plus_L.numerator)
+    tU_rat = F(2) * rhoU * rhoU * F(one_plus_U.denominator, one_plus_U.numerator)
+    # Prove q(rhoL) > 0 > q(rhoU) rigorously => rho_* in (rhoL, rhoU)!
+    assert tL_rat - hi_lnL > F(0)
+    assert tU_rat - lo_lnU < F(0)
+    # Monotonic envelope on [rhoL, rhoU]: (1-rho)/rho decreasing, ln(1/(1-rho^2)) increasing!
+    c_L = (F(1) - rhoL) * F(rhoL.denominator, rhoL.numerator)
+    val_inf_lo = c_L * lo_lnL
+    val_inf_hi = c_L * hi_lnU
+    assert F(297553, 1000000) < val_inf_lo and val_inf_hi < F(297554, 1000000)
+    # Gain over k=1 (0.206834): 297553 / 206840 > 1.4385 (>43.8%)
+    assert F(297553, 206840) > F(1438, 1000)
+    results["k->inf"] = "(0.297553, 0.297554)"
+    results["rho_star_inf_width_lt"] = "1e-6"
     return results
 
 
 def C07_D4_complex_woodbury_k2_k3_exact() -> dict:
     """Explicitly construct all 24 complex D_4^C unit vectors in Q[i]^2 (Hurwitz units scaled by 1/sqrt(2)),
-    certify Re<v_i|v_j> <= 1/2 and |<v_i|v_j>|^2 <= 1/2 on all Re=1/2 pairs, and verify exact
-    Woodbury k=2, 3, 4 bounds + direct 6x6 real-embedded LDL^T on sampled k=2 pairs!"""
+    certify Re<v_i|v_j> <= 1/2 and |<v_i|v_j>|^2 <= 1/2 on all Re=1/2 pairs, and verify the exact
+    Woodbury k=2 Schur condition a^2 * 1^T (t I_2 + b^2 G_S)^{-1} 1 > 2 across ALL 276 pairs!"""
     # 24 roots of D_4 in R^4 have squared norm 2: (+-1, +-1, 0, 0) permutations (24 vectors).
     vecs_r4 = []
     for i in range(4):
@@ -474,8 +512,8 @@ def C10_fixed_dimension_cliff_and_scaling() -> dict:
 
 
 def C11_ball_rigidity_identity_exact() -> dict:
-    """Verify the exact 2x2 ball-rigidity identity across 500 rational (P, Q, r, u) triples
-    with 0 <= P, Q <= 1 and -u <= r <= u <= 1, confirming strict negativity whenever (P, Q, r) != (P, P, 1)!"""
+    """Verify the exact 2x2 ball-rigidity identity across all 375 rational (P, Q, u, r) grid points
+    with 0 <= P, Q <= 1 and r in {-u, 0, u} (u in [0, 1]), confirming strict negativity whenever (P, Q, r) != (P, P, 1)!"""
     tested = 0
     grid = [F(0), F(1, 4), F(1, 2), F(3, 4), F(1)]
     for P in grid:
@@ -523,28 +561,26 @@ def C12_diagonal_purity_barrier_exact() -> dict:
 
 
 def C13_explicit_k2_finite_n_thresholds() -> dict:
-    """Certify explicit finite-n convergence bounds at k = 2 from Theorem 1(c):
-    n <= (1 + 12*(1+B)/sqrt(eps))^6 * exp(kappa * B^2 / eps) with B^2 = 8, kappa = 8*ln(2) < 5.5452!"""
-    # At k = 2, B = 2*sqrt(2) < 3, so 1 + B < 4, 12*(1+B) < 48.
-    # For eps = 1/10 (c >= 9/10): N_head <= (1 + 48*4)^6 = 193^6 < 5.2e13, ln(N_head) < 32
-    # Tail: 8 * 8 * ln(2) / (1/10) = 640 * ln(2) < 444 => ln(n) < 476 => n >= e^{476} guarantees c_opt(n, 2) >= 9/10!
+    """Certify explicit finite-n convergence ceiling constants at k = 2 from Theorem 1(c):
+    N_head <= (1 + 2*(1+B)/eps)^6, B(2)^2 = 8, elementary 64*ln(2) < 44.37, and finite-eps
+    exponents at eps in {1/4, 1/10} (within the valid domain eps in (0, 1/2))!"""
     lo_ln2, hi_ln2 = ln_ratio_bounds(2, 1, terms=24)
-    # Check exact rational upper bound for 64*ln(2):
+    # Check exact rational upper bound for 64*ln(2) and 8*kappa_*:
     c2_hi = F(64) * hi_ln2
     assert c2_hi < F(4437, 100)
-    # Check at eps = 1/4 (c >= 3/4): 64*ln(2)/(1/4) = 256*ln(2) < 177.5
+    # At eps = 1/4 in (0, 1/2): (1 - sqrt(1/2))^2 = 3/2 - sqrt(2) > 85/1000
+    # And asymptotic exponent 64*ln(2)/(1/4) = 256*ln(2) < 178; at eps = 1/10: 640*ln(2) < 444
     assert F(256) * hi_ln2 < F(178)
-    # Check at eps = 1/2 (c >= 1/2): 64*ln(2)/(1/2) = 128*ln(2) < 88.8
-    assert F(128) * hi_ln2 < F(89)
-    return {"k2_asymptotic_const_lt": "44.37", "k2_eps_half_exp_lt": 89, "k2_eps_quarter_exp_lt": 178}
+    assert F(640) * hi_ln2 < F(444)
+    return {"k2_asymptotic_const_lt": "44.37", "k2_eps_quarter_asymp_lt": 178, "k2_eps_tenth_asymp_lt": 444}
 
 
 def C14_subcritical_corridor_ratios() -> dict:
-    """Verify exact upper/lower corridor ratios (kappa_* * B(k)^2) / C_CSW(k) for k = 1, 2, 3, 4."""
-    # k = 1: B(1)^2 = 1, kappa_* < 5.2884, C_CSW(1) > 0.2068 => self-contained corridor < 25.58x
-    # k = 2: B(2)^2 = 8, kappa_* < 5.2884, C_CSW(2) > 0.2379 => self-contained corridor < 177.84x
-    assert F(52884, 10000) * F(10000, 2068) < F(2558, 100)
-    assert F(8) * F(52884, 10000) * F(10000, 2379) < F(17784, 100)
+    """Verify exact upper/lower corridor ratios (kappa_* * B(k)^2) / C_CSW(k) for k = 1, 2."""
+    # k = 1: B(1)^2 = 1, kappa_* < 5.28823, C_CSW(1) > 0.2068 => self-contained corridor < 25.58x
+    # k = 2: B(2)^2 = 8, kappa_* < 5.28823, C_CSW(2) > 0.2379 => self-contained corridor < 177.84x
+    assert F(528823, 100000) * F(10000, 2068) < F(2558, 100)
+    assert F(8) * F(528823, 100000) * F(10000, 2379) < F(17784, 100)
     return {"k1_self_contained_corridor_lt": "25.58x", "k2_self_contained_corridor_lt": "177.84x"}
 
 

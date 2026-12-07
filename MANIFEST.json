@@ -22,7 +22,8 @@
     },
     "C05_universal_truncation_constant_8ln2": {
       "8ln2_bracket": "(5.54517, 5.54518)",
-      "kappa_star_bracket": "(5.2883, 5.2884)",
+      "t_star_bracket": "(1.418211, 1.418213)",
+      "kappa_star_bracket": "(5.28822, 5.28823)",
       "k2_upper_const_lt": "42.31"
     },
     "C06_woodbury_csw_constants_exact": {
@@ -31,7 +32,8 @@
       "k=3": ">101/400",
       "k=4": ">2613/10000",
       "k=10": ">1403/5000",
-      "k->inf": "(0.29755, 0.29756)"
+      "k->inf": "(0.297553, 0.297554)",
+      "rho_star_inf_width_lt": "1e-6"
     },
     "C07_D4_complex_woodbury_k2_k3_exact": {
       "D4_vectors": 24,
@@ -70,8 +72,8 @@
     },
     "C13_explicit_k2_finite_n_thresholds": {
       "k2_asymptotic_const_lt": "44.37",
-      "k2_eps_half_exp_lt": 89,
-      "k2_eps_quarter_exp_lt": 178
+      "k2_eps_quarter_asymp_lt": 178,
+      "k2_eps_tenth_asymp_lt": 444
     },
     "C14_subcritical_corridor_ratios": {
       "k1_self_contained_corridor_lt": "25.58x",
@@ -87,20 +89,20 @@
   },
   "files": {
     "verify_k_subcritical_convergence.py": {
-      "sha256": "c44ca6b001d16f733f7b67d0b4c7f75197d999e69c6ddffabd34ff5d1d540bc6",
-      "bytes": 29255
+      "sha256": "3e5b4cd606c4f50cfe602679cbc5149f77735aec7e0cd7fccab38d22127219b2",
+      "bytes": 31229
     },
     "lean/QuantumKSubcriticalConvergence.lean": {
-      "sha256": "29bd19e23c662a792e203a02b81dfbd55a42b05586c772fd9bcdb4e77b452eaa",
-      "bytes": 26195
+      "sha256": "9ebd73865241ebf5884dc45f9244f22980a57c1234959c3aed59d808b5c1ad56",
+      "bytes": 26393
     },
     "tests/test_adversarial.py": {
-      "sha256": "2a82060cfdc0f9e1fcf956da62286528b9c349064554723de134fcb4e8f7f540",
-      "bytes": 11438
+      "sha256": "581f59bc4c6d8a94761f5d3891c3ea2fba8d62b7784dfe759ecd65b68c4775d5",
+      "bytes": 13360
     },
     "scripts/generate_figures.py": {
-      "sha256": "e1debed7b99dfcdaa2614246b291af979bdb6ff0f88d601dbf999c247b672782",
-      "bytes": 10689
+      "sha256": "e3a5174b04d31fb5fcc88335333c2480a029fb116ba2345b3ee78d4bcecf5234",
+      "bytes": 11030
     }
   }
 }

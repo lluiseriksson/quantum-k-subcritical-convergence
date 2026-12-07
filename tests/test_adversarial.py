@@ -241,7 +241,43 @@ class TestFixedDimensionAndPurityBarrier:
         xmax = 2.0 / beta
         xs = np.linspace(1e-4, xmax, 2000)
         mx = float(np.max(xs * np.log(A + C / xs)))
-        assert 5.28 < mx < 6.0
+        assert 5.2882 < mx < 6.0
+
+    def test_kappa_star_exact_one_variable_global_minimum(self):
+        ts = np.linspace(0.2, 5.0, 40000)
+        hs = 4.0 * (1.0 + 1.0 / (ts ** 2)) * np.log(1.0 + ts)
+        kmin = float(np.min(hs))
+        assert 5.28822 < kmin < 5.28823
+
+    def test_right_inverse_duality_nontrivial_ker_V_correction(self):
+        """Adversarial test for Theorem 1(a) when E_0 = ker(V_tilde_S) != {0} and Pi_{L_0} U_tilde_S A^+ != 0."""
+        # r = 2, k = 3, m = 2: col 0 of V_tilde is 0, cols 1-2 have rank 2, and U_tilde mixes L_0 and L_1!
+        U_tilde = np.array([
+            [1.0, 2.0, 0.5],
+            [0.0, 1.5, 0.0],
+        ], dtype=complex)
+        V_tilde = np.array([
+            [0.0, 0.8, 0.2],
+            [0.0, 0.0, 0.7],
+        ], dtype=complex)
+        # E_0 = span{e_0}, L_0 = span{e_0}, L_1 = span{e_1}, E_1 = span{e_1, e_2}
+        # R_0(x_0) = [x_0, 0, 0]^T; A = Pi_{L_1} U_tilde|_{E_1} = [1.5, 0.0]
+        # Minimum ||V_tilde c_1||_2 right inverse A^+(1) in E_1 solves min ||V_1 c_1||^2 s.t. 1.5 c_{1,1} = 1
+        c1_1 = 1.0 / 1.5
+        # Minimize ||[0.8*c1_1 + 0.2*c1_2, 0.7*c1_2]||^2 over c1_2
+        c1_2 = -(0.8 * 0.2 * c1_1) / (0.2 ** 2 + 0.7 ** 2)
+        a_plus = np.array([0.0, c1_1, c1_2], dtype=complex)
+        # Naive C_naive = [R_0(e_0), a_plus] FAILS U_tilde C_naive = I_2 because Pi_{L_0} U_tilde a_plus != 0!
+        leak = (U_tilde @ a_plus)[0]
+        assert abs(leak) > 1.0
+        # Corrected C_S subtracts R_0(Pi_{L_0} U_tilde A^+(x_1)):
+        c_col0 = np.array([1.0, 0.0, 0.0], dtype=complex)
+        c_col1 = a_plus - np.array([leak, 0.0, 0.0], dtype=complex)
+        C_S = np.column_stack([c_col0, c_col1])
+        assert np.allclose(U_tilde @ C_S, np.eye(2), atol=1e-12)
+        assert np.allclose(V_tilde @ C_S, np.column_stack([np.zeros(2), V_tilde @ a_plus]), atol=1e-12)
+        op_norm = float(np.linalg.norm(V_tilde @ C_S, ord=2))
+        assert op_norm < 1.0
 
 
 class TestArtifactIntegrity:
