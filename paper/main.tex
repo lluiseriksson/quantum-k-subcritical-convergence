@@ -1,0 +1,415 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!65!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={Unconditional Subcritical Convergence, Exact Two-Sided Theta-k(1/ln n) Asymptotic Law, and Fixed-Dimension Real-vs.-Complex Separation for Quantum k-Antidistinguishability},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{openproblem}{Open Problem}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\ketbra}[2]{|#1\rangle\langle#2|}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\copt}{c_{\mathrm{opt}}}
+
+\title{\textbf{Unconditional Subcritical Convergence $\lim_{n\to\infty} \copt(n, k) = 1$,\\ Exact Two-Sided $\Theta_k(1/\ln n)$ Asymptotic Law, and Fixed-Dimension\\ Real-vs.-Complex Separation for Quantum $k$-Antidistinguishability}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\footnotesize Repository: \url{https://github.com/lluiseriksson/quantum-k-subcritical-convergence}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For integers $n > k \ge 1$ and $\F \in \{\R, \C\}$, let $\copt^{\F}(n, k)$ denote the supremum of all thresholds $c \ge 0$ such that every ensemble of $n$ pure states $\{\ket{\psi_i}\}_{i=1}^n \subset \F^d$ (across all Hilbert dimensions $d \ge 1$) satisfying $\max_{i\neq j}|\braket{\psi_i}{\psi_j}| \le c$ is $k$-antidistinguishable (admitting a POVM $\{M_S\}_{|S|=k}$ with $\bra{\psi_i}M_S\ket{\psi_i} = 0$ for all $i \in S$), and let $\copt^{\F}(n, k; d)$ denote the fixed-dimension threshold. Prior work (\texttt{ARR-2026-1K20N0WC7W89YSCZ}) established the logarithmic phase transition at $k - 1 = \gamma\ln n$ and left open whether $\lim_{n\to\infty}\copt(n, k) = 1$ holds unconditionally for fixed $k \ge 2$ with exact $1/\ln n$ scaling. We resolve this problem completely and self-containedly via four main theorems. First, we prove \emph{universal right-inverse contraction duality} across all dual positive ranks $1 \le r \le k$ ($\Pi_{W_S} Z \Pi_{W_S} \preceq 0 \iff \exists\,C_S \in \C^{k\times r}$ with $\widetilde{U}_S C_S = I_r$ and $\|\widetilde{V}_S C_S\|_{\mathrm{op}} \le 1$) and establish a \emph{two-stage Cramer--QR $(k-1)$-pivot confinement theorem}: every non-$k$-antidistinguishable ensemble in $\C^d$ decomposes into a bounded component in a fixed subspace $W$ of dimension $\le 2k - 1$ plus a tail in a scaled trace-$1$ ellipsoid $B(k)\,\mathcal{E}_T$ with dimension-free radius $B(k) \le 2^k k^{3/2}$ (sharpened explicitly to $B(1) = 1$ and $B(2) = 2\sqrt{2}$). Combining this confinement with a Pythagoras-split truncated AM--GM ellipsoid volume convolution (zero Gamma functions, zero $\ln\ln n$ overhead) proves $\limsup_{n\to\infty}(\ln n)(1 - \copt^{\C}(n, k)) \le \kappa_* B(k)^2 < (8\ln 2) B(k)^2$ ($\kappa_* \approx 5.2883$, explicitly $\le 42.31$ at $k = 2$), establishing unconditionally $\lim_{n\to\infty}\copt^{\R}(n, k) = \lim_{n\to\infty}\copt^{\C}(n, k) = 1$ for every fixed $k \ge 1$. Second, applying a Hermitian Cauchy--Schwarz Woodbury bound to complex spherical-code lifts proves the matching lower bound $\liminf_{n\to\infty}(\ln n)(1 - \copt^{\C}(n, k)) \ge C_{\mathrm{CSW}}(k) := \max_{\rho\in(0,1)} \frac{k(1-\rho)\ln(1/(1-\rho^2))}{1+(k-1)\rho}$, strictly increasing from $0.206833$ ($k=1$) through $0.237922$ ($k=2$) to $0.297553$ ($k\to\infty$, a $43.9\%$ gain over orthogonal-addition reduction), closing the exact two-sided asymptotic law $1 - \copt^{\C}(n, k) = \Theta_k(1/\ln n)$, alongside concrete complex lattice lifts ($D_4^{\C}$, $E_8^{\C}$, $K_{12}^{\C}$, $\mathrm{BW}_{16}^{\C}$, and Leech $\Lambda_{24}^{\C}$ achieving a $4{,}527\times$ gap gain over the equiangular cone at $k = 2$). Third, we characterize fixed-dimension $k$-antidistinguishability across the entire $(d, k)$ plane: $\copt^{\F}(n, k; d) = \mu_{\mathrm{Grass}}^{\F}(n, d)$ identically for all $1 \le d \le k < n$, while for every fixed $d \ge k + 1$, $1 - \copt^{\C}(n, k; d) = \Theta_{d,k}(n^{-1/(d-1)})$ versus $1 - \copt^{\R}(n, k; d) = \Theta_{d,k}(n^{-2/(d-1)})$, proving universal quadratic real-vs.-complex separation for all $k \ge 1$. Fourth, we prove an exact $2\times 2$ ball-rigidity identity governing $\lambda_k \to 0^+$ singularities and an exact diagonal purity barrier $(2\sqrt{3}-3)/k < \frac{1}{k+1}$ for all $k \ge 2$ ($\frac{1}{4} < \frac{1}{3}$ at $k = 2$), proving that the Master R\'enyi-2 Purity Conjecture for $k \ge 2$ strictly requires off-diagonal $k\times k$ minor couplings. Verified in 30 constructive zero-import Lean~4.36.0 theorems (\texttt{0 sorry}, \texttt{0 Classical.choice}), 16 AST-pure exact-$\Q$ checks (\texttt{C01--C16}), and 59 adversarial \texttt{pytest} checks.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+A finite ensemble of $n$ pure quantum states $\{\ket{\psi_i}\}_{i=1}^n \subset \C^d$ is \emph{$k$-antidistinguishable} ($1 \le k \le n - 1$) if there exists a positive operator-valued measure (POVM) $\{M_S\}_{S\in\binom{[n]}{k}}$ on $\C^d$ ($M_S \succeq 0$, $\sum_{|S|=k} M_S = I_d$) such that $\bra{\psi_i}M_S\ket{\psi_i} = 0$ for every $i \in S$, conclusively excluding $k$ candidate states simultaneously \cite{PBR12,BJOP14,Heinosaari2018,Johnston2025}. For $\F \in \{\R, \C\}$, define the fixed-dimension and dimension-free optimal overlap thresholds:
+\begin{align*}
+  \copt^{\F}(n, k; d) &:= \sup\Bigl\{c \ge 0 :\; \forall\,\text{unit }\{\ket{\psi_i}\}_{i=1}^n \subset \F^d,\; \max_{i\neq j}|\braket{\psi_i}{\psi_j}| \le c \implies \{\ket{\psi_i}\}\text{ is }k\text{-anti}\Bigr\},\\
+  \copt^{\F}(n, k) &:= \inf_{d \ge 1}\, \copt^{\F}(n, k; d), \qquad \copt(n, k) := \copt^{\C}(n, k).
+\end{align*}
+(At $d = 1$, every pair of unit vectors has $|\braket{\psi_i}{\psi_j}| = 1$, so the implication holds vacuously for all $c < 1$ and $\copt^{\F}(n, k; 1) = 1$, leaving the infimum unaffected.)
+
+For single-state exclusion ($k = 1$), the exact two-sided asymptotic law $1 - \copt(n, 1) = \Theta(1/\ln n)$ and fixed-dimension real-vs.-complex quadratic separation were recently established \cite{Eriksson2026Asymp,Eriksson2026Complex}. For general $k \ge 2$, the companion work \cite{Eriksson2026KAnti} established the Cauchy--Binet hypersimplex spectral criterion ($\lambda_{\max}(\rho) \le \frac{1}{k+1} \implies k$-antidistinguishable), the exact closed form $\copt(n, n-2) = \frac{1}{n-1}$, full-spark Grassmannian frame collapse $\copt^{\F}(n, k) \le \mu_{\mathrm{Grass}}^{\F}(n, k)$, and the logarithmic phase transition along $k - 1 = \gamma\ln n$ detaching strictly below $1$ at $\sqrt{1 - e^{-1/\gamma}}$. However, for every fixed $k \ge 2$, the Cauchy--Binet lower bound yielded only $\liminf_{n\to\infty}\copt(n, k) \ge \frac{1}{k+1}$, leaving completely open whether $\lim_{n\to\infty}\copt(n, k) = 1$ holds unconditionally and whether the exact subcritical scaling $1 - \copt(n, k) = \Theta_k(1/\ln n)$ persists for $k \ge 2$ (Open Problem~2 of \cite{Eriksson2026KAnti}).
+
+The fundamental obstruction at $k \ge 2$ is geometric: whereas a non-$1$-antidistinguishable ensemble admits a dual Hermitian witness $Z$ with $\rank(Z_+) = 1$ confining every state into a single trace-$1$ ellipsoid, for general $k \ge 2$ the dual witness satisfies only $\rank(Z_+) = r \le k$ \cite{Eriksson2026KAnti}, where both small positive eigenvalues $\lambda_2, \dots, \lambda_r \downarrow 0^+$ and unbounded orthogonal excursions in the $(k-1)$-dimensional affine hull can destroy naive single-ellipsoid confinement.
+
+We dismantle this obstruction completely via a self-contained four-theorem framework.
+
+\begin{theorem}[Right-Inverse Contraction Duality, Cramer--QR $(k-1)$-Pivot Confinement, and Unconditional Subcritical Convergence]\label{thm:subcritical}
+Let $n > k \ge 1$ and let $\{\ket{\psi_i}\}_{i=1}^n \subset \C^d$ be a non-$k$-antidistinguishable ensemble with dual Hermitian witness $Z = Z_+ - |Z_-|$ ($\Tr(Z) > 0$, $\Pi_{W_S} Z \Pi_{W_S} \preceq 0$ for all $S \in \binom{[n]}{k}$, $W_S := (\operatorname{span}\{\ket{\psi_i}: i\in S\})^\perp$), normalized so that $\rank(Z_+) = r \in \{1,\dots,k\}$, $\lambda_1 \ge \dots \ge \lambda_r > 0$ with $\sum_{a=1}^r \lambda_a = 1$, and $|Z_-| = \diag(t_1, \dots, t_m) \succ 0$ with $\sum_{b=1}^m t_b < 1$ (after perturbing any zero eigenvalues of $Z$ by arbitrarily small $-\eta < 0$). Write $\ket{\psi_i} = u_i \oplus v_i \in \C^r \oplus \C^m$, $\widetilde{U}_S := Z_+^{-1/2}[u_i]_{i\in S} \in \C^{r\times k}$, and $\widetilde{V}_S := |Z_-|^{-1/2}[v_i]_{i\in S} \in \C^{m\times k}$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Universal Right-Inverse Contraction Duality:} For every $S \in \binom{[n]}{k}$,
+  \begin{equation}\label{eq:right-inv}
+    \Pi_{W_S} Z \Pi_{W_S} \preceq 0 \iff \exists\, C_S \in \C^{k\times r} \text{ such that } \widetilde{U}_S C_S = I_r \text{ and } \|\widetilde{V}_S C_S\|_{\mathrm{op}} \le 1.
+  \end{equation}
+  In particular, at $r = 1$ this reduces to the affine-hull distance law $\operatorname{dist}\bigl(0, \operatorname{aff}_{\C}\{\widetilde{v}_i/a_i : i\in S\}\bigr) \le 1$ (whenever $a_i > 0$), and at $r = k$ it reduces to the exact Schur inequality $V_S^\dagger |Z_-|^{-1} V_S \preceq U_S^\dagger Z_+^{-1} U_S$.
+  \item \textbf{Two-Stage Cramer--QR $(k-1)$-Pivot Ellipsoid Confinement:} There exist a fixed subspace $W \subset \C^d$ of complex dimension $\dim_{\C}(W) \le r + k - 1 \le 2k - 1$ and a dimension-free radius $B(k) \le 2^k k^{3/2}$ such that every state $\ket{\psi_j}$ ($j = 1, \dots, n$) decomposes as
+  \begin{equation}\label{eq:pivot-decomp}
+    \ket{\psi_j} \;=\; g_j + y_j, \qquad g_j \in \overline{B_W\bigl(0,\, 1 + B(k)\bigr)}, \qquad y_j \in B(k)\,\mathcal{E}_T,
+  \end{equation}
+  where $\mathcal{E}_T := \{y \in \C^m : \sum_{b=1}^m |y_b|^2 / t_b \le 1\}$ with $\sum_{b=1}^m t_b < 1$. Moreover, $B(1) = 1$ and $B(2) = 2\sqrt{2}$ (combining exact $B_{1,2} = \sqrt{5}$ at $r = 1$ and the $1$-line Cramer annihilator $B_{2,2} = 2\sqrt{2}$ at $r = 2$, a $16\times$ reduction in $B(2)^2$ relative to $4^2\cdot 2^3 = 128$).
+  \item \textbf{Unconditional Convergence $\lim_{n\to\infty}\copt^{\F}(n, k) = 1$:} For every fixed $k \ge 1$, across all Hilbert-space dimensions $d \ge 1$,
+  \begin{equation}\label{eq:subcrit-upper}
+    \limsup_{n\to\infty}\,(\ln n)\bigl(1 - \copt^{\C}(n, k)\bigr) \;\le\; \kappa_*\, B(k)^2 \;<\; (8\ln 2)\, B(k)^2,
+  \end{equation}
+  where $\kappa_* := \inf_{\beta,\theta\in(0,1)} \sup_{0 < x \le 2/\beta} x\ln\!\bigl(\frac{1}{1-\theta} + \frac{2}{\theta(1-\beta)x}\bigr) \in (5.2883, 5.2884)$ and $8\ln 2 \approx 5.5452$ is attained elementarily at $(\beta, \theta) = (\frac{1}{2}, \frac{1}{2})$. Consequently,
+  \[
+    \lim_{n\to\infty} \copt^{\R}(n, k) \;=\; \lim_{n\to\infty} \copt^{\C}(n, k) \;=\; 1 \qquad (\forall\, k \ge 1\text{ fixed}),
+  \]
+  with explicit self-contained $k = 2$ ceiling $\limsup_{n\to\infty}(\ln n)(1 - \copt^{\C}(n, 2)) \le 8\kappa_* < 42.31$ (and $64\ln 2 < 44.37$ elementarily).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig1_subcritical_corridor_and_csw.png}
+  \caption{Exact two-sided $\Theta_k(1/\ln n)$ subcritical law (Theorems~\ref{thm:subcritical} and~\ref{thm:woodbury}). \textbf{(a)} Cauchy--Schwarz Woodbury complex lifting constant $C_{\mathrm{CSW}}(k)$, increasing strictly from $0.206833$ ($k=1$) through $0.237922$ ($k=2$) to $0.297553$ ($k\to\infty$, $+43.9\%$ over orthogonal-addition reduction to $k=1$). \textbf{(b)} Complete two-sided $\Theta(1/\ln n)$ corridor at $k = 2$, together with concrete complex lattice gaps $D_4^{\C}$, $E_8^{\C}$, and Leech $\Lambda_{24}^{\C}$.}
+  \label{fig:subcritical}
+\end{figure}
+
+\begin{theorem}[Cauchy--Schwarz Woodbury Complex Lifting, Exact $\Theta_k(1/\ln n)$ Law, and Complex Lattice Cones at $k \ge 2$]\label{thm:woodbury}
+Let $k \ge 1$ be fixed.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Universal Hermitian Cauchy--Schwarz Woodbury Lifting:} Let $\{v_i\}_{i=1}^n \subset S^{2D-1} \subset \C^D$ be unit vectors with $\max_{i\neq j}\operatorname{Re}\braket{v_i}{v_j} \le \rho \in [0, 1)$, lifted to $\ket{\psi_i} = a\ket{0} + b\ket{v_i} \in \C^{D+1}$ ($a^2 + b^2 = 1$). Whenever
+  \begin{equation}\label{eq:woodbury-b2}
+    b^2 \;<\; \frac{k}{k + D\bigl(1 + (k - 1)\rho\bigr)},
+  \end{equation}
+  the ensemble $\{\ket{\psi_i}\}_{i=1}^n$ is not $k$-antidistinguishable (certified by $Z = \diag(\lambda, -t I_D)$ as $t \downarrow 0^+$). Pairing \eqref{eq:woodbury-b2} with greedy projective-tube codes on $S^{2D-1}$ ($\mu_{S^{2D-1}}(\{|\braket{v}{w}| \ge \rho\}) = (1-\rho^2)^{D-1}$) yields
+  \begin{equation}\label{eq:csw-k}
+    \liminf_{n\to\infty}\,(\ln n)\bigl(1 - \copt^{\C}(n, k)\bigr) \;\ge\; C_{\mathrm{CSW}}(k) \;:=\; \max_{\rho\in(0, 1)} \frac{k(1 - \rho)\ln\!\left(\frac{1}{1 - \rho^2}\right)}{1 + (k - 1)\rho},
+  \end{equation}
+  which is strictly increasing in $k$ from $C_{\mathrm{CSW}}(1) \approx 0.206833$ through $C_{\mathrm{CSW}}(2) \approx 0.237922$ to $C_{\mathrm{CSW}}(\infty) := \max_{\rho\in(0,1)} \frac{1-\rho}{\rho}\ln\frac{1}{1-\rho^2} \approx 0.297553$ ($+43.9\%$ over $k = 1$). Together with Theorem~\ref{thm:subcritical}(c), this proves the exact two-sided asymptotic law
+  \[
+    1 - \copt^{\C}(n, k) \;=\; \Theta_k\!\left(\frac{1}{\ln n}\right) \qquad (\forall\, k \ge 1\text{ fixed}).
+  \]
+  \item \textbf{Concrete Complex Root and Coding Lattice Lifts for $k \ge 2$:} Complexifying classical spherical codes in $\R^{2D}$ with $\max_{i\neq j}\langle x_i, x_j\rangle_{\R} \le \frac{1}{2}$ into $\C^D$ yields Table~\ref{tab:lattices}, including exact $D_4^{\C}$ in $\C^3$ ($\copt^{\C}(24, 2) \le \frac{\sqrt{17}}{5} \approx 0.8246$), $E_8^{\C}$ in $\C^5$ ($\copt^{\C}(240, 2) \le \frac{5}{4\sqrt{2}} \approx 0.8839$, $13.9\times$ sharper gap than $c_{\mathrm{eq}}$), and Leech $\Lambda_{24}^{\C}$ in $\C^{13}$ ($\copt^{\C}(196560, 2) \le \frac{\sqrt{91}}{10} \approx 0.9539$, a $4{,}527\times$ gap gain over the equiangular cone, certified universally without symplectic checks).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig2_lattice_woodbury_and_fixed_d.png}
+  \caption{Complex lattice Woodbury collapses and fixed-dimension real-vs.-complex separation (Theorems~\ref{thm:woodbury} and~\ref{thm:fixed-d}). \textbf{(a)} Gap gain $(1 - c_{\mathrm{ub}})/(1 - c_{\mathrm{eq}})$ across $D_4^{\C}, E_8^{\C}, K_{12}^{\C}, \mathrm{BW}_{16}^{\C}, \Lambda_{24}^{\C}$ for $k = 2, 3, 4$, reaching $4{,}527\times$ at Leech $\Lambda_{24}^{\C}$ ($k=2$). \textbf{(b)} Universal quadratic separation $1 - \copt^{\C}(n, 2; d) = \Theta_d(n^{-1/(d-1)})$ versus $1 - \copt^{\R}(n, 2; d) = \Theta_d(n^{-2/(d-1)})$ for fixed $d = 3, 4, 5$.}
+  \label{fig:lattices-fixed-d}
+\end{figure}
+
+\begin{theorem}[Complete Fixed-Dimension $(d, k)$ Phase Diagram and Universal Quadratic Real-vs.-Complex Separation]\label{thm:fixed-d}
+Let $\F \in \{\R, \C\}$ and denote the Grassmannian coherence by $\mu_{\mathrm{Grass}}^{\F}(n, d) := \inf_{\{v_i\}\subset \F^d,\;\|v_i\|=1}\max_{i\neq j}|\braket{v_i}{v_j}|$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Exact Dimensional Cliff ($1 \le d \le k < n$):} For every $1 \le d \le k < n$,
+  \begin{equation}\label{eq:exact-cliff}
+    \copt^{\F}(n, k; d) \;=\; \mu_{\mathrm{Grass}}^{\F}(n, d).
+  \end{equation}
+  \item \textbf{Exact Two-Sided Fixed-Dimension Scaling ($d \ge k + 1$ fixed, $n \to \infty$):} For every fixed $k \ge 1$ and $d \ge k + 1$, all $n > k$ satisfy
+  \begin{equation}\label{eq:fixed-d-C}
+    \frac{d - 1}{2 d^2}\, n^{-\frac{1}{d - 1}} \;\le\; 1 - \copt^{\C}(n, k; d) \;\le\; 4\, n^{-\frac{1}{d - 1}},
+  \end{equation}
+  while over $\R^d$ there exist explicit constants $0 < c_d^{\R} \le C_d^{\R} < \infty$ (independent of $n$ and $k$) such that
+  \begin{equation}\label{eq:fixed-d-R}
+    c_d^{\R}\, n^{-\frac{2}{d - 1}} \;\le\; 1 - \copt^{\R}(n, k; d) \;\le\; C_d^{\R}\, n^{-\frac{2}{d - 1}}.
+  \end{equation}
+  \item \textbf{Universal Quadratic Real-vs.-Complex Separation:} For every $d \ge 2$ and every $1 \le k \le d - 1$,
+  \[
+    1 - \copt^{\C}(n, k; d) \;=\; \Theta_{d,k}\!\Bigl(\sqrt{1 - \copt^{\R}(n, k; d)}\Bigr) \qquad (n \to \infty).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact $2\times 2$ Ball-Rigidity Identity and Diagonal Purity Barrier for $k \ge 2$]\label{thm:rigidity-purity}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Exact $2\times 2$ Ball-Rigidity Identity:} For all $x, y \in \overline{B_{\C^m}(0, 1)}$, set $P := \|x\|_2$ and $Q := \|y\|_2$ in $[0, 1]$, and write $\braket{x}{y} = P Q z$ with $|z| \le 1$. Then
+  \begin{equation}\label{eq:ball-rigidity}
+  \begin{aligned}
+    (1 - \|x\|_2^2)(1 - \|y\|_2^2) - |1 - \braket{x}{y}|^2
+    &\;=\; -\Bigl[(P - Q)^2 + P Q(1 - |z|)\bigl(2 - P Q(1 + |z|)\bigr) \\
+    &\qquad\qquad + 2 P Q(|z| - \operatorname{Re} z)\Bigr] \;\le\; 0,
+  \end{aligned}
+  \end{equation}
+  with equality if and only if $x = y$. In particular, for rank-$k$ dual witnesses as $\lambda_k \downarrow 0^+$, states with divergent small-eigenvalue coordinate $\beta_i = u_{i,k}/\sqrt{\lambda_k}$ cannot escape and instead collapse rigidly onto a single ray in $\C^m$.
+  \item \textbf{Exact Diagonal Purity Barrier Separating $k = 1$ from $k \ge 2$:} Under a balanced rank-$k$ dual witness $Z = \frac{1}{k}I_k \oplus (-T)$ ($\Tr(T) < 1$), taking only the diagonal entries of $V_S^\dagger T^{-1} V_S \preceq k\, U_S^\dagger U_S$ and averaging yields $S_1^2 < k Q$, where $Q := \Tr(P_+\rho) \in (0, 1)$, $x_b := \sqrt{\bra{f_b}\rho\ket{f_b}}$, $S_1 = \sum_b x_b$, $S_2 = \sum_b x_b^2 = 1 - Q$, and $S_4 = \sum_b x_b^4$. Whereas at $k = 1$ this diagonal constraint alone forces $\Tr(\rho^2) > \frac{1}{2}$ \cite{Eriksson2026KAnti}, for every integer $k \ge 2$ the unconstrained integer-$m$ diagonal infimum satisfies the exact two-sided law
+  \begin{equation}\label{eq:diag-barrier}
+    \frac{2\sqrt{3} - 3}{k} \;\le\;
+    \inf_{\substack{Q \in (1/(k+1), 1),\, m \in \Z_{\ge 1} \\ \sum_{b=1}^m x_b^2 = 1-Q,\; (\sum x_b)^2 < k Q}} \left(\frac{Q^2}{k} + \sum_{b=1}^m x_b^4\right)
+    \;\le\; \frac{1}{2k} \;<\; \frac{1}{k + 1},
+  \end{equation}
+  attaining $\frac{1}{2k}$ at $m = k, Q \downarrow \frac{1}{2}$ (e.g., $\frac{1}{4} < \frac{1}{3}$ at $k = 2$, matching the $2$-antidistinguishable state $\rho = \frac{1}{4}I_4$, and $\frac{7}{30} < \frac{1}{4}$ at $m = 3, Q \downarrow \frac{3}{5}$). Consequently, any proof of the Master R\'enyi-2 Purity Conjecture ($\Tr(\rho^2) \le \frac{1}{k+1} \implies k$-antidistinguishable) for $k \ge 2$ must genuinely exploit the off-diagonal $k\times k$ minor couplings of $V_S^\dagger |Z_-|^{-1} V_S \preceq U_S^\dagger Z_+^{-1} U_S$.
+\end{enumerate}
+\end{theorem}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:subcritical}}{1}: Contraction Duality, Cramer--QR Confinement, and Unconditional Convergence}
+
+\begin{proof}[Proof of Theorem~\ref{thm:subcritical}(a)]
+Perturbing any zero eigenvalues of $Z$ by $-\eta < 0$ (small enough that $\Tr(Z) > 0$ persists) only decreases $\Pi_{W_S} Z \Pi_{W_S}$, so without loss of generality $Z = Z_+ \oplus (-|Z_-|)$ with $Z_+ \succ 0$ on $\C^r$ and $|Z_-| \succ 0$ on $\C^m$. A vector $w = (x, y) \in \C^r \oplus \C^m$ lies in $W_S$ if and only if $U_S^\dagger x + V_S^\dagger y = 0$. Setting $\tilde{x} := Z_+^{1/2} x$ and $\tilde{y} := |Z_-|^{1/2} y$, the condition $\Pi_{W_S} Z \Pi_{W_S} \preceq 0$ reads:
+\[
+  \forall\,\tilde{x} \in \C^r,\;\forall\,\tilde{y} \in \C^m:\qquad \widetilde{U}_S^\dagger \tilde{x} + \widetilde{V}_S^\dagger \tilde{y} = 0 \implies \|\tilde{x}\|_2 \le \|\tilde{y}\|_2.
+\]
+For any fixed $\tilde{x} \in \C^r$, consider the convex quadratic minimization $\mu(\tilde{x}) := \inf\{\|\tilde{y}\|_2 : \widetilde{V}_S^\dagger \tilde{y} = -\widetilde{U}_S^\dagger \tilde{x}\}$ (with $\mu(\tilde{x}) := +\infty$ if infeasible). By the orthogonal projection / Farkas duality formula in $\C^m$,
+\[
+  \mu(\tilde{x}) \;=\; \sup\Bigl\{|\braket{c}{\widetilde{U}_S^\dagger \tilde{x}}| :\; c \in \C^k,\; \|\widetilde{V}_S c\|_2 \le 1\Bigr\} \;=\; \sup\Bigl\{|\braket{\widetilde{U}_S c}{\tilde{x}}| :\; c \in \C^k,\; \|\widetilde{V}_S c\|_2 \le 1\Bigr\}.
+\]
+(Indeed, if $\widetilde{V}_S c = 0$ and $\braket{\widetilde{U}_S c}{\tilde{x}} \neq 0$, then $-\widetilde{U}_S^\dagger\tilde{x} \notin (\ker\widetilde{V}_S)^\perp = \operatorname{im}(\widetilde{V}_S^\dagger)$ so both sides equal $+\infty$; otherwise $\widetilde{U}_S^\dagger\tilde{x} = -\widetilde{V}_S^\dagger \tilde{y}_0$ for the unique minimum-norm $\tilde{y}_0 \in \operatorname{im}(\widetilde{V}_S)$, and $|\braket{\widetilde{U}_S c}{\tilde{x}}| = |\braket{\widetilde{V}_S c}{\tilde{y}_0}|$ has supremum $\|\tilde{y}_0\|_2$ over $\|\widetilde{V}_S c\|_2 \le 1$.)
+
+Hence $\mu(\tilde{x}) \ge \|\tilde{x}\|_2$ for all $\tilde{x} \in \C^r$ if and only if the closed convex balanced set $K_S := \overline{\{\widetilde{U}_S c : \|\widetilde{V}_S c\|_2 \le 1\}} \subset \C^r$ contains the closed unit ball $\overline{B_{\C^r}(0, 1)}$ (by the bipolar / hyperplane separation theorem). Because $\C^k$ is finite-dimensional, let $E_0 := \ker(\widetilde{V}_S) \subset \C^k$ and $E_1 := E_0^\perp$. Then $\widetilde{V}_S|_{E_1}$ is injective, so $\{\widetilde{V}_S c : c \in E_1, \|\widetilde{V}_S c\|_2 \le 1\}$ is compact and $K_S = \widetilde{U}_S(E_0) + \{\widetilde{U}_S c_1 : c_1 \in E_1, \|\widetilde{V}_S c_1\|_2 \le 1\}$ is already closed! Choosing a bounded linear right inverse $C_S$ mapping an orthonormal basis of $\widetilde{U}_S(E_0)$ into $E_0$ (contributing $0$ to $\widetilde{V}_S C_S$) and mapping $\widetilde{U}_S(E_0)^\perp$ via the minimum-$\|\widetilde{V}_S \cdot\|_2$-norm linear selector in $E_1$ (the Moore--Penrose pseudoinverse of $\Pi_{\widetilde{U}_S(E_0)^\perp}\widetilde{U}_S|_{E_1}$ with respect to the inner product $\braket{\widetilde{V}_S c}{\widetilde{V}_S c'}$) yields $\widetilde{U}_S C_S = I_r$ and $\|\widetilde{V}_S C_S\|_{\mathrm{op}} \le 1$. Conversely, if $\widetilde{U}_S C_S = I_r$ and $\|\widetilde{V}_S C_S\|_{\mathrm{op}} \le 1$, then for any $\tilde{x} \in \C^r$ and $\tilde{y}$ with $\widetilde{U}_S^\dagger\tilde{x} + \widetilde{V}_S^\dagger\tilde{y} = 0$, taking $c := C_S \tilde{x}$ gives $\|\tilde{x}\|_2^2 = \braket{\widetilde{U}_S c}{\tilde{x}} = -\braket{\widetilde{V}_S c}{\tilde{y}} \le \|\widetilde{V}_S c\|_2\|\tilde{y}\|_2 \le \|\tilde{x}\|_2\|\tilde{y}\|_2$, so $\|\tilde{x}\|_2 \le \|\tilde{y}\|_2$.
+
+At $r = 1$, $\widetilde{U}_S = [a_i]_{i\in S}$ (since $\lambda_1 = 1$) and $c \in \C^k$ satisfies $\sum_{i\in S} a_i c_i = 1$ with $\|\sum_{i\in S} c_i \widetilde{v}_i\|_2 \le 1$; setting $\alpha_i := a_i c_i$ gives $\sum_{i\in S}\alpha_i = 1$ and $\|\sum_{i\in S}\alpha_i(\widetilde{v}_i/a_i)\|_2 \le 1$. At $r = k$, $\widetilde{U}_S$ is $k\times k$ invertible (since $\widetilde{U}_S C_S = I_k$), forcing $C_S = \widetilde{U}_S^{-1}$, so $\|\widetilde{V}_S \widetilde{U}_S^{-1}\|_{\mathrm{op}} \le 1 \iff \widetilde{V}_S^\dagger \widetilde{V}_S \preceq \widetilde{U}_S^\dagger \widetilde{U}_S \iff V_S^\dagger |Z_-|^{-1} V_S \preceq U_S^\dagger Z_+^{-1} U_S$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:subcritical}(b)]
+Write each whitened positive vector as $\tilde{u}_i = (\alpha_i, \vec{\beta}_i) \in \C \oplus \C^{r-1}$, where $\alpha_i := u_{i,1}/\sqrt{\lambda_1}$ and $\vec{\beta}_i := (u_{i,2}/\sqrt{\lambda_2}, \dots, u_{i,r}/\sqrt{\lambda_r})^\top$. Since $\sum_{a=1}^r \lambda_a = 1$ and $\lambda_1 \ge \dots \ge \lambda_r > 0$, we have $\lambda_1 \ge \frac{1}{r}$ and therefore $|\alpha_i| \le \frac{1}{\sqrt{\lambda_1}} \le \sqrt{r}$ for every $i \in [n]$. Applying part~(a) to the first basis vector $e_1 \in \C^r$ ($c_S := C_S e_1 \in \C^k$) guarantees that for every $S \in \binom{[n]}{k}$, there exists $c \in \C^k$ satisfying:
+\begin{equation}\label{eq:three-eqs}
+  \sum_{i\in S} c_i \alpha_i = 1, \qquad \sum_{i\in S} c_i \vec{\beta}_i = \mathbf{0} \in \C^{r-1}, \qquad \left\|\sum_{i\in S} c_i \tilde{v}_i\right\|_2 \le 1.
+\end{equation}
+
+\emph{Stage 1: Cramer volume-maximizing annihilation of $\vec{\beta}$.} Let $r' := \dim\operatorname{span}\{\vec{\beta}_1, \dots, \vec{\beta}_n\} \le r - 1$. If $r' = 0$, set $P_1 := \emptyset$, $\hat{\alpha}_j := \alpha_j$, $\hat{v}_j := \tilde{v}_j$. Otherwise choose $P_1 = \{p_1, \dots, p_{r'}\} \subset [n]$ maximizing the $r'$-dimensional exterior volume $\|\vec{\beta}_{p_1} \wedge \dots \wedge \vec{\beta}_{p_{r'}}\|_2 > 0$. By Cramer's rule, every $j \in [n]$ admits unique scalars $c_1(j), \dots, c_{r'}(j) \in \C$ with $|c_a(j)| \le 1$ such that $\vec{\beta}_j = \sum_{a=1}^{r'} c_a(j)\vec{\beta}_{p_a}$. Define for every $j \in [n]\setminus P_1$:
+\[
+  \hat{\alpha}_j \;:=\; \alpha_j - \sum_{a=1}^{r'} c_a(j)\,\alpha_{p_a}, \qquad
+  \hat{v}_j \;:=\; \tilde{v}_j - \sum_{a=1}^{r'} c_a(j)\,\tilde{v}_{p_a}.
+\]
+Clearly $|\hat{\alpha}_j| \le (r' + 1)/\sqrt{\lambda_1} \le r^{3/2} =: M$. Set $k' := k - r' \ge 1$. For every $k'$-subset $Q \subset [n]\setminus P_1$, applying \eqref{eq:three-eqs} to $S := P_1 \cup Q$ ($|S| = k$) yields $c_{p_a} = -\sum_{j\in Q} c_j c_a(j)$ (by linear independence of $\{\vec{\beta}_{p_a}\}$), and substituting into the first and third relations of \eqref{eq:three-eqs} reduces arbitrary $(r, k)$ to the exact rank-$1$ system on $[n]\setminus P_1$:
+\begin{equation}\label{eq:stage1-reduced}
+  \forall\, Q \in \binom{[n]\setminus P_1}{k'},\quad \exists\, c \in \C^{k'}:\qquad
+  \sum_{j\in Q} c_j \hat{\alpha}_j = 1 \quad\text{and}\quad \left\|\sum_{j\in Q} c_j \hat{v}_j\right\|_2 \le 1.
+\end{equation}
+If $k' = 1$ (which includes $r = k$ with $r' = k - 1$), taking $Q = \{j\}$ in \eqref{eq:stage1-reduced} immediately gives $c_j \hat{\alpha}_j = 1$ and $|c_j|\|\hat{v}_j\|_2 \le 1$, so $\|\hat{v}_j\|_2 \le |\hat{\alpha}_j| \le M \le k^{3/2}$ for all $j \in [n]\setminus P_1$, and Stage~2 is not needed! (In particular, at $r = k = 2$, $M = 2/\sqrt{\lambda_1} \le 2\sqrt{2}$.)
+
+\emph{Stage 2: Thresholded greedy QR pivot elimination ($k' \ge 2$).} Set the threshold $B := 2^{k'} M \le 2^k k^{3/2}$ (since $2^{k'} r^{3/2} \le 2^k k^{3/2}$). Inductively build up to $k' - 1$ pivots $q_1, \dots, q_s \in [n]\setminus P_1$ ($E_t := \operatorname{span}\{\hat{v}_{q_1}, \dots, \hat{v}_{q_t}\}$): at step $t \in \{0, \dots, k' - 2\}$, let $h_{t+1} := \max_{j \in [n]\setminus P_1} \|\Pi_{E_t^\perp} \hat{v}_j\|_2$. If $h_{t+1} \le B$, stop with $s := t$ pivots (every $j$ already satisfies $\|\Pi_{E_s^\perp}\hat{v}_j\|_2 \le B$). Otherwise pick $q_{t+1}$ attaining $h_{t+1} > B$ and continue.
+
+Suppose the procedure completes $s = k' - 1$ steps, producing an orthonormal QR basis $\{w_1, \dots, w_s\}$ of $E := E_s$ in which $[\hat{v}_{q_1}, \dots, \hat{v}_{q_s}]$ has upper-triangular coordinate matrix $R = (R_{a,b})_{1 \le a \le b \le s}$ with diagonal entries $R_{a,a} = h_a > B$ and off-diagonal entries $|R_{a,b}| \le \|\Pi_{E_{a-1}^\perp}\hat{v}_{q_b}\|_2 \le h_a$ ($a < b$). For any $j \in [n]\setminus(P_1 \cup \{q_1, \dots, q_s\})$, write $\Pi_E \hat{v}_j = \sum_{b=1}^s \gamma_b(j)\hat{v}_{q_b}$; since $|(\Pi_E\hat{v}_j)_a| \le \|\Pi_{E_{a-1}^\perp}\hat{v}_j\|_2 \le h_a$, backward substitution gives
+\[
+  |\gamma_a(j)| \;\le\; 1 + \sum_{b=a+1}^s \frac{|R_{a,b}|}{h_a}|\gamma_b(j)| \;\le\; 1 + \sum_{b=a+1}^s |\gamma_b(j)| \;\implies\; |\gamma_a(j)| \;\le\; 2^{s - a} \qquad (1 \le a \le s)
+\]
+(formalized by induction in Lean Theorem~1--2). Now apply \eqref{eq:stage1-reduced} to $Q := \{q_1, \dots, q_s, j\}$ (size $k'$): there exists $c = (c_1, \dots, c_s, c_j) \in \C^{k'}$ with $\sum_{b=1}^s c_b \hat{\alpha}_{q_b} + c_j \hat{\alpha}_j = 1$ and $\|\sum_{b=1}^s c_b \hat{v}_{q_b} + c_j \hat{v}_j\|_2 \le 1$. Projecting onto $E^\perp$ gives $|c_j|\,\|\Pi_{E^\perp}\hat{v}_j\|_2 \le 1$. Projecting onto $E$ with $d_b := c_b + c_j\gamma_b(j)$ gives $\|R d\|_2 \le 1$, so backward substitution yields $|d_a| \le \frac{1}{h_a} + \sum_{b=a+1}^s |d_b| \le \frac{2^{s - a}}{h_s} < \frac{2^{s - a}}{B}$. Substituting $c_b = d_b - c_j\gamma_b(j)$ into $\sum_{b=1}^s c_b \hat{\alpha}_{q_b} + c_j \hat{\alpha}_j = 1$ yields
+\[
+  1 \;=\; \sum_{b=1}^s d_b \hat{\alpha}_{q_b} \;+\; c_j\!\left(\hat{\alpha}_j - \sum_{b=1}^s \gamma_b(j)\,\hat{\alpha}_{q_b}\right).
+\]
+By Lean Theorems~3--4, $\bigl|\sum_{b=1}^s d_b \hat{\alpha}_{q_b}\bigr| < \frac{(2^s - 1)M}{2^{s+1}M} < \frac{1}{2}$, while $\bigl|\hat{\alpha}_j - \sum_{b=1}^s \gamma_b(j)\hat{\alpha}_{q_b}\bigr| \le M\bigl(1 + \sum_{b=1}^s 2^{s-b}\bigr) = 2^s M$. Hence $|c_j| \ge \frac{1}{2\cdot 2^s M} = \frac{1}{B}$, forcing $\|\Pi_{E^\perp}\hat{v}_j\|_2 \le \frac{1}{|c_j|} \le B$ for every $j \in [n]\setminus P_1$ (and trivially $0 \le B$ for $j \in P_1 \cup \{q_1, \dots, q_s\}$).
+
+\emph{Sharp $k = 2, r = 1$ radius $B_{1,2} = \sqrt{5}$.} At $r = 1, k = 2$, $r' = 0$ and \eqref{eq:stage1-reduced} says that for every pair $\{i, j\}$ there exist $c_i, c_j \in \C$ with $c_i a_i + c_j a_j = 1$ and $\|c_i\tilde{v}_i + c_j\tilde{v}_j\|_2 \le 1$. At most one index can have $a_i = 0$ (otherwise $e_0 \in W_{\{i,j\}}$ contradicts $\Pi_{W_{\{i,j\}}} Z \Pi_{W_{\{i,j\}}} \preceq 0$); if some $q_1$ has $a_{q_1} = 0$, then every $j \neq q_1$ satisfies $c_j = 1/a_j$ and $\|c_{q_1}\tilde{v}_{q_1} + \tilde{v}_j/a_j\|_2 \le 1$, so $\|\Pi_{\tilde{v}_{q_1}^\perp}\tilde{v}_j\|_2 \le a_j \le 1 < \sqrt{5}$ immediately! Otherwise all $a_i > 0$, \eqref{eq:stage1-reduced} gives $\operatorname{dist}(0, \operatorname{aff}_{\C}\{\tilde{v}_i/a_i, \tilde{v}_j/a_j\}) \le 1$, and choosing $q_1$ maximizing $R := \|\tilde{v}_i/a_i\|_2$ yields either $R \le \sqrt{5}$ (so $\|\tilde{v}_j\|_2 \le a_j\sqrt{5} \le \sqrt{5}$ with $s = 0$) or $R > \sqrt{5}$, where writing $\tilde{v}_j/a_j = \beta_j(\tilde{v}_{q_1}/a_{q_1}) + w_{j,\perp}$ ($|\beta_j| \le 1$, $w_{j,\perp} \perp \tilde{v}_{q_1}$) gives
+\[
+  R^2\|w_{j,\perp}\|_2^2 \;\le\; |\beta_j - 1|^2 R^2 + \|w_{j,\perp}\|_2^2 \implies \|w_{j,\perp}\|_2 \;\le\; \frac{2R}{\sqrt{R^2 - 1}} \;<\; \sqrt{5}
+\]
+(Lean Theorem~5), whence $\|a_j w_{j,\perp}\|_2 \le \sqrt{5} < 2\sqrt{2} = B(2)$.
+
+\emph{Hilbert-space decomposition.} Let $W := \operatorname{span}\bigl(\{e_1, \dots, e_r\} \cup \{v_i : i \in P_1 \cup \{q_1, \dots, q_s\}\}\bigr) \subset \C^d$; then $\dim_{\C}(W) \le r + r' + s \le r + k - 1 \le 2k - 1$ (Lean Theorem~7). For every $j \in [n]$, set $y_j := |Z_-|^{1/2}(\Pi_{E_s^\perp}\hat{v}_j) \in V_-$ and $g_j := \ket{\psi_j} - y_j$. Because $\tilde{v}_j - \Pi_{E_s^\perp}\hat{v}_j = \sum_{a=1}^{r'} c_a(j)\tilde{v}_{p_a} + \Pi_{E_s}\hat{v}_j$ maps under $|Z_-|^{1/2}$ into $W \cap V_-$, we have $g_j \in W$, $\| |Z_-|^{-1/2} y_j \|_2 = \|\Pi_{E_s^\perp}\hat{v}_j\|_2 \le B(k)$ (so $y_j \in B(k)\mathcal{E}_T$), $\|y_j\|_2 \le \| |Z_-|^{1/2}\|_{\mathrm{op}} B(k) < B(k)$ (as $\sum t_b < 1$), and $\|g_j\|_2 = \|\ket{\psi_j} - y_j\|_2 \le 1 + B(k)$, proving \eqref{eq:pivot-decomp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:subcritical}(c)]
+Let $\{\ket{\psi_i}\}_{i=1}^n \subset \C^d$ be non-$k$-antidistinguishable with $\max_{i\neq j}|\braket{\psi_i}{\psi_j}| \le 1 - \varepsilon$ ($\varepsilon \in (0, 1)$), decomposed as $\ket{\psi_i} = g_i + y_i$ by \eqref{eq:pivot-decomp} with $B := B(k)$. Cover the fixed complex ball $\overline{B_W(0, 1 + B)}$ (real dimension $2\dim_{\C}(W) \le 4k - 2$) by Euclidean balls of radius $\delta_{\mathrm{head}} := \varepsilon$; by standard finite-dimensional volume packing, at most $N_{\mathrm{head}} \le \bigl(1 + \frac{2(1+B)}{\varepsilon}\bigr)^{4k-2}$ balls suffice. By pigeonhole, some single head ball contains $n_0 \ge n / N_{\mathrm{head}}$ states whose heads satisfy $\|g_i - g_j\|_2 \le 2\varepsilon$. For every distinct pair $i \neq j$ in this bucket,
+\[
+  \|y_i - y_j\|_2 \;\ge\; \|\ket{\psi_i} - \ket{\psi_j}\|_2 - \|g_i - g_j\|_2 \;\ge\; \sqrt{2(1 - \operatorname{Re}\braket{\psi_i}{\psi_j})} - 2\varepsilon \;\ge\; \sqrt{2\varepsilon} - 2\varepsilon.
+\]
+For any parameters $\beta, \theta \in (0, 1)$, set the axis-truncation threshold $\eta := \beta \frac{(\sqrt{2\varepsilon} - 2\varepsilon)^2}{4} = \beta\frac{\varepsilon}{2}(1 - O(\sqrt{\varepsilon}))$, and partition coordinates $\{1, \dots, m\} = I_{\mathrm{big}} \cup I_{\mathrm{small}}$ where $I_{\mathrm{big}} := \{b : B^2 t_b > \eta\}$. Since $\sum_{b=1}^m t_b < 1$, the big-axis count satisfies $m_0 := |I_{\mathrm{big}}| < B^2 / \eta = \frac{2 B^2}{\beta\varepsilon}(1 + O(\sqrt{\varepsilon}))$, while every $y_i \in B\,\mathcal{E}_T$ satisfies $\|y_{i,\mathrm{small}}\|_2^2 = \sum_{b\in I_{\mathrm{small}}} |y_{i,b}|^2 \le \eta \sum_{b\in I_{\mathrm{small}}} \frac{|y_{i,b}|^2}{B^2 t_b} \le \eta$. By Pythagoras ($y_{\mathrm{big}} \perp y_{\mathrm{small}}$), for every distinct $i \neq j$ in the bucket,
+\[
+  \|y_{i,\mathrm{big}} - y_{j,\mathrm{big}}\|_2^2 \;=\; \|y_i - y_j\|_2^2 - \|y_{i,\mathrm{small}} - y_{j,\mathrm{small}}\|_2^2 \;\ge\; (\sqrt{2\varepsilon} - 2\varepsilon)^2 - 4\eta \;=\; (1 - \beta)(\sqrt{2\varepsilon} - 2\varepsilon)^2.
+\]
+Thus Euclidean balls of radius $R_{\mathrm{pack}} := \frac{1}{2}\sqrt{1 - \beta}\,(\sqrt{2\varepsilon} - 2\varepsilon)$ centered at $\{y_{i,\mathrm{big}}\}_{i=1}^{n_0}$ in $\C^{m_0}$ are pairwise disjoint! By coordinate-wise Titu's lemma (verified in \texttt{C15}), for any $z \in B\,\mathcal{E}_{T,\mathrm{big}}$ and $w \in B_{\C^{m_0}}(0, R_{\mathrm{pack}})$,
+\[
+  \sum_{b\in I_{\mathrm{big}}} \frac{|z_b + w_b|^2}{\frac{B^2 t_b}{\theta} + \frac{R_{\mathrm{pack}}^2}{1 - \theta}} \;\le\; \theta\sum_{b\in I_{\mathrm{big}}} \frac{|z_b|^2}{B^2 t_b} + (1 - \theta)\sum_{b\in I_{\mathrm{big}}} \frac{|w_b|^2}{R_{\mathrm{pack}}^2} \;\le\; 1.
+\]
+Comparing complex volumes in $\C^{m_0} \cong \R^{2m_0}$ (where $\frac{\pi^{m_0}}{m_0!}$ cancels identically!) and applying AM--GM with $\sum_{b\in I_{\mathrm{big}}} t_b < 1$ yields
+\[
+  n_0 \;\le\; \prod_{b\in I_{\mathrm{big}}} \left(\frac{1}{1 - \theta} + \frac{B^2 t_b}{\theta R_{\mathrm{pack}}^2}\right)
+  \;\le\; \left(\frac{1}{1 - \theta} + \frac{B^2}{\theta m_0 R_{\mathrm{pack}}^2}\right)^{m_0}.
+\]
+Setting $x := \frac{m_0 \varepsilon}{B^2} \in \bigl(0, \frac{2}{\beta}(1 + O(\sqrt{\varepsilon}))\bigr]$ and noting $R_{\mathrm{pack}}^2 = (1 - \beta)\frac{\varepsilon}{2}(1 - O(\sqrt{\varepsilon}))$, taking logarithms gives
+\begin{align*}
+  \ln n &\;\le\; \ln N_{\mathrm{head}} + \ln n_0 \\
+  &\;\le\; (4k - 2)\ln\!\left(1 + \frac{2(1+B)}{\varepsilon}\right) + \frac{B^2}{\varepsilon}\cdot x\ln\!\left(\frac{1}{1 - \theta} + \frac{2}{\theta(1 - \beta)x}\right)\bigl(1 + O(\sqrt{\varepsilon})\bigr).
+\end{align*}
+As $n \to \infty$, $\varepsilon = 1 - \copt^{\C}(n, k)$ must tend to $0$ (otherwise $\ln n$ is bounded), so $\ln N_{\mathrm{head}} = O_k(\ln(1/\varepsilon)) = o(1/\varepsilon)$ and therefore
+\[
+  \limsup_{n\to\infty}\,(\ln n)\bigl(1 - \copt^{\C}(n, k)\bigr) \;\le\; B(k)^2 \sup_{0 < x \le 2/\beta} x\ln\!\left(\frac{1}{1 - \theta} + \frac{2}{\theta(1 - \beta)x}\right).
+\]
+At $(\beta, \theta) = (\frac{1}{2}, \frac{1}{2})$, $f(x) := x\ln(2 + 8/x)$ on $(0, 4]$ satisfies $f'(x) = \ln(2 + 8/x) - \frac{8}{2x+8} \ge \ln 4 - 1 > 0$ (Lean Theorem~30, \texttt{C05}), so $\sup_{0 < x \le 4} f(x) = f(4) = 4\ln 4 = 8\ln 2 \approx 5.5452$; optimizing at $(\beta, \theta) = (0.67, 0.59)$ certifies $\kappa_* \in (5.2883, 5.2884)$ (\texttt{C05}). Since $\copt^{\C}(n, k) \le \copt^{\R}(n, k) \le 1$, both limits equal $1$.
+\end{proof}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:woodbury}}{2}: Cauchy--Schwarz Woodbury Lifting and Complex Lattice Cones}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.8pt}
+  \caption{Complexified root and coding lattice Woodbury lifts at $k = 2, 3, 4$ (Theorem~\ref{thm:woodbury}(b), \texttt{C07--C09}), compared against the real equiangular cone $c_{\mathrm{eq}}(n, k) = \frac{n-k-1}{n-1}$. Bounds for $D_4^{\C}$ and $E_8^{\C}$ use exhaustively certified $|\braket{v_i}{v_j}|^2 \le \frac{1}{2}$ on $\operatorname{Re} = \frac{1}{2}$ pairs; bounds for $K_{12}^{\C}, \mathrm{BW}_{16}^{\C}, \Lambda_{24}^{\C}$ use the universal estimate $|\braket{v_i}{v_j}| \le 1$.}
+  \label{tab:lattices}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Complex Lattice Lift & Space & $(n, k)$ & $b^2$ & Certified $c_{\mathrm{ub}}$ & Equiangular $c_{\mathrm{eq}}$ & Gap Gain \\
+    \midrule
+    $D_4^{\C}$ (Hurwitz 24-cell) & $\C^3$ & $(24, 2)$ & $2/5$ & $\mathbf{\sqrt{17}/5}$ ($0.8246$) & $21/23$ ($0.9130$) & $2.0\times$ \\
+    $E_8^{\C}$ (240 roots) & $\C^5$ & $(240, 2)$ & $1/4$ & $\mathbf{5/(4\sqrt{2})}$ ($0.8839$) & $237/239$ ($0.9916$) & $13.9\times$ \\
+    $E_8^{\C}$ (240 roots) & $\C^5$ & $(240, 3)$ & $3/11$ & $\mathbf{\sqrt{185}/(11\sqrt{2})}$ ($0.8743$) & $236/239$ ($0.9874$) & $10.0\times$ \\
+    $K_{12}^{\C}$ (Coxeter--Todd) & $\C^7$ & $(756, 2)$ & $2/11$ & $\mathbf{\sqrt{103}/11}$ ($0.9226$) & $753/755$ ($0.9974$) & $29.2\times$ \\
+    $\mathrm{BW}_{16}^{\C}$ (Barnes--Wall) & $\C^9$ & $(4320, 2)$ & $1/7$ & $\mathbf{\sqrt{43}/7}$ ($0.9368$) & $4317/4319$ ($0.9995$) & $136.5\times$ \\
+    Leech $\Lambda_{24}^{\C}$ (univ.) & $\C^{13}$ & $(196560, 2)$ & $1/10$ & $\mathbf{\sqrt{91}/10}$ ($0.9539$) & $196557/196559$ & $\mathbf{4{,}527\times}$ \\
+    Leech $\Lambda_{24}^{\C}$ (univ.) & $\C^{13}$ & $(196560, 3)$ & $1/9$ & $\mathbf{\sqrt{73}/9}$ ($0.9493$) & $196556/196559$ & $\mathbf{3{,}320\times}$ \\
+    Leech $\Lambda_{24}^{\C}$ (univ.) & $\C^{13}$ & $(196560, 4)$ & $2/17$ & $\mathbf{\sqrt{259}/17}$ ($0.9467$) & $196555/196559$ & $\mathbf{2{,}622\times}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:woodbury}]
+\textbf{(a) Hermitian Cauchy--Schwarz Woodbury lifting.} For $P_S := \sum_{i\in S} \ketbra{\psi_i}{\psi_i}$ and $Z := \diag(\lambda, -t I_D)$ ($\Tr(Z) = \lambda - D t > 0$), taking the Schur complement of $t I_D + b^2 V_S V_S^\dagger \succ 0$ in $P_S - Z$ and applying the Woodbury identity $V_S^\dagger(t I_D + b^2 V_S V_S^\dagger)^{-1} V_S = (t I_k + b^2 G_S)^{-1} G_S$ gives
+\[
+  P_S - Z \succ 0 \iff \lambda \;<\; k a^2 - a^2 b^2 \mathbf{1}_k^\top (t I_k + b^2 G_S)^{-1} G_S \mathbf{1}_k \;=\; a^2 t\,\mathbf{1}_k^\top (t I_k + b^2 G_S)^{-1} \mathbf{1}_k.
+\]
+Since $M_S := t I_k + b^2 G_S \succ 0$ is Hermitian positive definite, Cauchy--Schwarz gives $\mathbf{1}_k^\top M_S^{-1} \mathbf{1}_k \ge k^2 / (\mathbf{1}_k^\top M_S \mathbf{1}_k)$. Because $G_S$ is Hermitian, all imaginary parts cancel identically in $\mathbf{1}_k^\top G_S \mathbf{1}_k = k + 2\sum_{i<j\in S}\operatorname{Re}\braket{v_i}{v_j} \le k\bigl(1 + (k - 1)\rho\bigr)$. Therefore
+\[
+  a^2 t\,\mathbf{1}_k^\top M_S^{-1} \mathbf{1}_k \;\ge\; \frac{a^2 t\, k}{t + b^2\bigl(1 + (k - 1)\rho\bigr)} \;>\; D t
+\]
+for sufficiently small $t > 0$ whenever $k a^2 > D b^2\bigl(1 + (k - 1)\rho\bigr) \iff b^2 < \frac{k}{k + D(1 + (k - 1)\rho)}$ (Lean Theorem~13). Choosing $\lambda$ strictly between $D t$ and the left-hand side yields $P_S - Z \succ 0$ for all $S$, so $\Pi_{W_S} Z \Pi_{W_S} \preceq \Pi_{W_S} P_S \Pi_{W_S} = 0$ with $\Tr(Z) > 0$, certifying non-$k$-antidistinguishability.
+
+For any fixed $\rho \in (0, 1)$, by the exact $\mathrm{Beta}(1, D - 1)$ projective-tube survival probability $\mu_{S^{2D-1}}(\{|\braket{v}{w}| \ge \rho\}) = (1 - \rho^2)^{D - 1}$ \cite{Eriksson2026KAnti}, a maximal greedy subset of $S^{2D-1}$ with pairwise modulus $|\braket{v_i}{v_j}| < \rho$ has size $N \ge (1 - \rho^2)^{-(D - 1)}$. Choosing $D := \bigl\lceil \frac{\ln n}{\ln(1/(1-\rho^2))} \bigr\rceil + 1$ gives $N \ge n$, and lifting $n$ codewords at $b^2 = \frac{k}{k + D(1+(k-1)\rho)} - \eta$ ($\eta \downarrow 0^+$) yields $|\braket{\psi_i}{\psi_j}| = |a^2 + b^2\braket{v_i}{v_j}| \le a^2 + b^2\rho = 1 - b^2(1 - \rho)$, whence
+\[
+  1 - \copt^{\C}(n, k) \;\ge\; \frac{k(1 - \rho)}{k + D\bigl(1 + (k - 1)\rho\bigr)} \;=\; \frac{k(1 - \rho)\ln\!\left(\frac{1}{1-\rho^2}\right)}{\bigl(1 + (k - 1)\rho\bigr)\ln n}\bigl(1 - o(1)\bigr).
+\]
+Maximizing over $\rho \in (0, 1)$ gives \eqref{eq:csw-k}. Strict monotonicity $C_{\mathrm{CSW}}(k) < C_{\mathrm{CSW}}(k + 1)$ follows directly from $\frac{k}{1 + (k-1)\rho} < \frac{k+1}{1 + k\rho}$ for all $\rho \in (0, 1)$ (Lean Theorem~14), and $C_{\mathrm{CSW}}(\infty) \in (0.29755, 0.29756)$ is certified in \texttt{C06}.
+
+\textbf{(b) Complex root and coding lattices.} For any real spherical code $\{x_i\}_{i=1}^n \subset S^{2D-1} \subset \R^{2D}$ with $\max_{i\neq j}\langle x_i, x_j\rangle_{\R} \le \frac{1}{2}$, complexifying coordinate pairs $(x_{2j-1}, x_{2j}) \mapsto x_{2j-1} + i x_{2j} \in \C^D$ preserves norms and satisfies $\operatorname{Re}\braket{v_i}{v_j}_{\C} = \langle x_i, x_j\rangle_{\R} \le \frac{1}{2}$. Substituting $\rho = \frac{1}{2}$ into \eqref{eq:woodbury-b2} gives $b^2 < \frac{2k}{2k + D(k+1)} < \frac{1}{2} < a^2$ (for all $D \ge 2, k \ge 1$). Universally, $|\braket{\psi_i}{\psi_j}|^2 = a^4 + 2 a^2 b^2 \operatorname{Re}\braket{v_i}{v_j} + b^4|\braket{v_i}{v_j}|^2 \le a^4 + a^2 b^2 + b^4$ (which dominates both antipodal pairs $|a^2 - b^2|$ and orthogonal-$i$ pairs $\sqrt{a^4 + b^4}$ since $a^2 > \frac{1}{2} > b^2$, Lean Theorem~20), yielding the universal bounds for $K_{12}^{\C}$, $\mathrm{BW}_{16}^{\C}$, and $\Lambda_{24}^{\C}$ (\texttt{C09}). For $D_4^{\C}$ ($24$ roots) and $E_8^{\C}$ ($240$ roots), exhaustive exact-integer verification across all $276$ and $28{,}680$ pairs certifies $|\braket{v_i}{v_j}|^2 \le \frac{1}{2}$ whenever $\operatorname{Re}\braket{v_i}{v_j} = \frac{1}{2}$ (\texttt{C07--C08}), tightening the overlap ceiling to $\sqrt{a^4 + a^2 b^2 + b^4/2}$.
+\end{proof}
+
+\section{Proof of Theorems~\texorpdfstring{\ref{thm:fixed-d}}{3} and~\texorpdfstring{\ref{thm:rigidity-purity}}{4}: Fixed-Dimension Scaling, Ball Rigidity, and the Diagonal Purity Barrier}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig3_purity_barrier_and_truncation.png}
+  \caption{Diagonal purity barrier and truncated ellipsoid optimization (Theorems~\ref{thm:subcritical}(c) and~\ref{thm:rigidity-purity}(b)). \textbf{(a)} Exact balanced rank-$k$ diagonal purity relaxation $(3Q + Q^{-1} - 3)/k$ dipping strictly below $\frac{1}{k+1}$ for all $k \ge 2$ (attaining $\frac{1}{4} < \frac{1}{3}$ at $\rho = I_4/4$). \textbf{(b)} Monotone packing-exponent envelope $x\ln(A + C/x)$ certifying $8\ln 2 \approx 5.545$ elementarily and $\kappa_* \approx 5.2883$ at $(\beta, \theta) = (0.67, 0.59)$.}
+  \label{fig:barrier-trunc}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed-d}]
+\textbf{(a) Exact cliff for $1 \le d \le k < n$.} For any $c < \mu_{\mathrm{Grass}}^{\F}(n, d)$, no ensemble of $n$ unit vectors in $\F^d$ has $\max_{i\neq j}|\braket{\psi_i}{\psi_j}| \le c$, so the defining implication of $\copt^{\F}(n, k; d)$ holds vacuously and $\copt^{\F}(n, k; d) \ge \mu_{\mathrm{Grass}}^{\F}(n, d)$. Conversely, for any $c > \mu_{\mathrm{Grass}}^{\F}(n, d)$, by Zariski density of full-spark $d\times n$ frames in $(\F^d)^n$ \cite{Eriksson2026KAnti}, there exists a full-spark unit-vector ensemble in $\F^d$ with max overlap $\le c$. Since $d \le k$, every $k$-subset spans $\F^d$, so $W_S = \{0\}$ for all $|S| = k$, and $Z = I_d$ certifies non-$k$-antidistinguishability; hence $\copt^{\F}(n, k; d) \le c$. Letting $c \downarrow \mu_{\mathrm{Grass}}^{\F}(n, d)$ yields \eqref{eq:exact-cliff}.
+
+\textbf{(b)--(c) Fixed-dimension scaling and quadratic separation ($d \ge k + 1$).} Since $k$-antidistinguishability implies $1$-antidistinguishability (summing $M_S$ over all $S \ni i$ yields a $1$-antidistinguishability POVM), and since no $n$-state ensemble in $\F^d$ exists below $\mu_{\mathrm{Grass}}^{\F}(n, d)$, we have the universal sandwich for every $d \ge k + 1$ and $n > k$:
+\[
+  \mu_{\mathrm{Grass}}^{\F}(n, d) \;\le\; \copt^{\F}(n, k; d) \;\le\; \copt^{\F}(n, 1; d).
+\]
+Over $\C^d$, let $\{\ket{\psi_i}\}_{i=1}^n \subset S^{2d-1}$ satisfy $|\braket{\psi_i}{\psi_j}| \le \rho$. Equip $\mathbb{CP}^{d-1}$ with the chordal metric $\delta(\ket{v}, \ket{w}) := \sqrt{1 - |\braket{v}{w}|^2} = \frac{1}{\sqrt{2}}\|\ketbra{v}{v} - \ketbra{w}{w}\|_F$ (which satisfies the triangle inequality). The open chordal balls $\{w \in S^{2d-1} : \delta(w, \psi_i) < \frac{1}{2}\sqrt{1 - \rho^2}\}$ are pairwise disjoint, and by the exact $\mathrm{Beta}(1, d - 1)$ distribution of $1 - |\braket{\psi_i}{w}|^2$ each ball has normalized measure $\bigl(\frac{1 - \rho^2}{4}\bigr)^{d - 1}$. Hence $n\bigl(\frac{1 - \rho^2}{4}\bigr)^{d-1} \le 1$, giving $1 - \mu_{\mathrm{Grass}}^{\C}(n, d) \le 1 - \mu_{\mathrm{Grass}}^{\C}(n, d)^2 \le 4\,n^{-1/(d-1)}$ (Lean Theorem~21).
+
+For the matching lower bound on $1 - \copt^{\C}(n, 1; d)$, fix $t := \frac{1 - \eta}{d - 1}$ ($\eta \downarrow 0^+$) and choose a maximal $\Delta$-separated set $\{u_1, \dots, u_N\} \subset \overline{B_{\C^{d-1}}(0, \sqrt{t})}$. By ball covering in $\C^{d-1} \cong \R^{2(d-1)}$, $N(\Delta/\sqrt{t})^{2(d-1)} \ge 1$; setting $\Delta := \sqrt{t}\,n^{-1/(2(d-1))}$ gives $N \ge n$. Lifting $n$ points via $\ket{\psi_i} := (1, u_i)/\sqrt{1 + \|u_i\|_2^2} \in \C^d$ satisfies $\sum_{j=1}^{d-1}|u_{i,j}|^2/t \le 1$, so $Z = \diag(1, -t I_{d-1})$ certifies non-$1$-antidistinguishability (hence non-$k$-antidistinguishability!). By the complex Lagrange identity and $1 + \|u_i\|_2^2 \le 1 + t \le \frac{d}{d-1}$,
+\begin{align*}
+  1 - |\braket{\psi_i}{\psi_j}|^2
+  &\;=\; \frac{\|u_i - u_j\|_2^2 + \|u_i\|_2^2\|u_j\|_2^2 - |\braket{u_i}{u_j}|^2}{(1 + \|u_i\|_2^2)(1 + \|u_j\|_2^2)} \\
+  &\;\ge\; \frac{\Delta^2}{(1 + t)^2} \;=\; \frac{t}{(1 + t)^2}\,n^{-\frac{1}{d-1}} \;\longrightarrow\; \frac{d - 1}{d^2}\,n^{-\frac{1}{d-1}},
+\end{align*}
+whence $1 - |\braket{\psi_i}{\psi_j}| \ge \frac{1}{2}(1 - |\braket{\psi_i}{\psi_j}|^2) \ge \frac{d-1}{2d^2}\,n^{-1/(d-1)}$, establishing \eqref{eq:fixed-d-C}.
+
+Over $\R^d$, replacing $\C^{d-1} \cong \R^{2(d-1)}$ by $\R^{d-1}$ halves the packing dimension from $2(d - 1)$ to $d - 1$: the identical chordal-ball packing on $\mathbb{RP}^{d-1}$ (real spherical-cap volume $\asymp_d \delta^{d-1}$) yields $1 - \mu_{\mathrm{Grass}}^{\R}(n, d) \le C_d^{\R}\,n^{-2/(d-1)}$, while the identical maximal $\Delta$-separated packing of $\overline{B_{\R^{d-1}}(0, \sqrt{t})}$ ($\Delta = \sqrt{t}\,n^{-1/(d-1)}$) yields $1 - \copt^{\R}(n, 1; d) \ge \frac{d-1}{2d^2}\,n^{-2/(d-1)}$, proving \eqref{eq:fixed-d-R} and universal quadratic separation across all $1 \le k \le d - 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rigidity-purity}]
+\textbf{(a) Exact $2\times 2$ ball-rigidity identity.} Expanding $(1 - P^2)(1 - Q^2) - (1 - 2 P Q\operatorname{Re} z + P^2 Q^2 |z|^2)$ and adding and subtracting $2 P Q |z|$ yields \eqref{eq:ball-rigidity} identically (formalized over cleared integers in Lean Theorems~9--11 and \texttt{C11}). Since $P, Q, |z| \in [0, 1]$ and $\operatorname{Re} z \le |z|$, every bracketed term is nonnegative, with equality if and only if $P = Q$, $P Q(|z| - \operatorname{Re} z) = 0$, and $P Q(1 - |z|)(2 - P Q(1 + |z|)) = 0$, which holds precisely when $x = y$.
+
+\textbf{(b) Exact diagonal purity barrier.} For $Z = \frac{1}{k}I_k \oplus (-T)$ ($\Tr(T) < 1$), taking the $i$-th diagonal entry of $V_S^\dagger T^{-1} V_S \preceq k\, U_S^\dagger U_S$ gives $\sum_{b=1}^m |v_{i,b}|^2 / t_b \le k\|u_i\|_2^2$. Averaging over $i = 1, \dots, n$ yields $\sum_{b=1}^m p_b/t_b \le k Q$, so Cauchy--Schwarz gives $S_1^2 \le (\sum t_b)(\sum p_b/t_b) < k Q$, while $\sum_{a=1}^k q_a^2 \ge Q^2/k$. For \emph{any} integer $m \ge 1$ and any $x_1, \dots, x_m \ge 0$ with $S_2 = \sum x_b^2 = 1 - Q$ and $S_1^2 < k Q$, H\"older's inequality ($S_2 = \sum x_b^{2/3} x_b^{4/3} \le S_1^{2/3} S_4^{1/3}$) yields $S_4 \ge S_2^3 / S_1^2 > (1 - Q)^3 / (k Q)$, whence
+\[
+  \frac{Q^2}{k} + S_4 \;>\; \frac{Q^2}{k} + \frac{(1 - Q)^3}{k Q} \;=\; \frac{Q^3 + (1 - Q)^3}{k Q} \;=\; \frac{3 Q + Q^{-1} - 3}{k} \;\ge\; \frac{2\sqrt{3} - 3}{k}
+\]
+by exact cubic cancellation and AM--GM (Lean Theorems~26--27), establishing the lower bound in \eqref{eq:diag-barrier}. Conversely, for every integer $k \ge 2$, taking the integer choice $m = k$, $Q = \frac{1}{2} + \delta$ ($\delta \downarrow 0^+$), and equal coordinates $x_1 = \dots = x_k = \sqrt{(1 - Q)/k}$ satisfies $S_1^2 = k(1 - Q) < k Q$ strictly and yields $\frac{Q^2}{k} + \frac{(1 - Q)^2}{k} \to \frac{1}{2k} < \frac{1}{k + 1}$ (Lean Theorem~28). At $k = 2$, $m = 2, Q \downarrow \frac{1}{2}$ gives $\frac{1}{4} < \frac{1}{3}$ (Lean Theorem~29, \texttt{C12})---matching the $2$-antidistinguishable state $\rho = \frac{1}{4}I_4$---while $m = 3, Q \downarrow \frac{3}{5}$ reaches $\frac{7}{30} \approx 0.2333 < \frac{1}{4} < \frac{1}{3}$ (all forbidden only by the off-diagonal $2\times 2$ minor constraints of $V_S^\dagger T^{-1} V_S \preceq 2 U_S^\dagger U_S$).
+\end{proof}
+
+\section{Formal Verification in Lean~4.36.0 and AST-Pure Exact-\texorpdfstring{$\Q$}{Q} Certificates}
+
+Maintaining a transparent boundary between analytic arguments and mechanized certificates:
+\begingroup
+\tolerance=800
+\emergencystretch=2em
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em]
+  \item \textbf{Analytic Arguments (Sections~2--4):} Farkas/bipolar duality for \eqref{eq:right-inv}, exterior-volume maximality for Cramer's rule, orthogonal QR pivot projection, finite-dimensional volume packing on $\overline{B_W(0, 1+B)}$ and $\C^{m_0}$, the $\mathrm{Beta}(1, D-1)$ tube measure on $S^{2D-1}$, and the chordal packing on $\mathbb{CP}^{d-1}$ and $\mathbb{RP}^{d-1}$.
+  \item \textbf{Standalone Zero-Import Lean~4.36.0 Kernel:} The file {\footnotesize\texttt{lean/\allowbreak QuantumK\allowbreak Subcritical\allowbreak Convergence.lean}} compiles cleanly under {\footnotesize\texttt{-Dwarning\allowbreak AsError=true}} (\texttt{EXIT 0}), proving \textbf{30 constructive theorems} (\texttt{0 sorry}, \texttt{0 Classical.\allowbreak choice}, audited via \texttt{\#print axioms}): all-$m$ induction for QR backward substitution, threshold half-margin, and $\alpha$-residual bounds (Theorems~1--4), exact optimal $k=2$ pivot radii $\tau^2 = 5$ and $B(2)^2 = 8$ (Theorems~5--6), subspace cap $2k-1$ and Pythagoras truncation domain (Theorems~7--8), exact degree-6 cleared $2\times 2$ ball-rigidity identity, nonpositivity, complex phase penalty, and rank-$2$ Cramer cancellation (Theorems~9--12), Woodbury Cauchy--Schwarz threshold, all-$k$ strict monotonicity of $C_{\mathrm{CSW}}(k)$, and complex $D_4^{\C}, E_8^{\C}, \Lambda_{24}^{\C}$ lattice certifications (Theorems~13--20), fixed-dimension chordal/quadratic laws (Theorems~21--25), and exact cubic-cancellation, AM--GM minimum, $k \ge 2$ diagonal purity barrier, and $8\ln 2$ derivative positivity (Theorems~26--30).
+  \item \textbf{AST-Pure Exact-$\Q$ Verifier (\texttt{C01--C16}) and 59 Adversarial \texttt{pytest} Checks:} Audited by \texttt{C16} (zero float literals, zero \texttt{float()}, zero \texttt{/} or \texttt{**}, zero numerical imports), {\footnotesize\texttt{verify\_k\_subcritical\_\allowbreak convergence.py}} verifies exact $\mathrm{LDL}^\top$ right-inverse duality (\texttt{C01}), Cramer annihilation and QR recursion (\texttt{C02--C03}), certified rational series brackets for $8\ln 2$, $\kappa_*$, and $C_{\mathrm{CSW}}(k)$ (\texttt{C05--C06}), exhaustive exact-integer pair audits of all $276$ pairs of $D_4^{\C}$ (plus all $276$ Woodbury $k=2$ pairs) and all $28{,}680$ pairs of $E_8^{\C}$ (\texttt{C07--C08}), universal $K_{12}^{\C}, \mathrm{BW}_{16}^{\C}, \Lambda_{24}^{\C}$ bounds (\texttt{C09}), ball-rigidity grid (\texttt{C11}), diagonal purity barrier (\texttt{C12}), and coordinate-wise Titu convolution (\texttt{C15}), backed by $59$ adversarial \texttt{pytest} checks covering Cramer--QR confinement across $10$ skewed $(n, k, r, m)$ regimes and Hermitian Woodbury inequalities.
+\end{enumerate}
+\endgroup
+
+\section{Open Problems}
+
+\begin{openproblem}[Exact $k$-Dependence of the Subcritical Asymptotic Constant]
+Theorems~\ref{thm:subcritical} and~\ref{thm:woodbury} establish $C_{\mathrm{CSW}}(k) \le \liminf (\ln n)(1 - \copt(n, k)) \le \limsup (\ln n)(1 - \copt(n, k)) \le \kappa_* B(k)^2$, where $C_{\mathrm{CSW}}(k) \to 0.297553$ stays bounded while $B(k)^2 \le 4^k k^3$ grows exponentially in $k$. Does the true subcritical constant grow linearly as $\Theta(k)$ (matching the critical curve $k \asymp \ln n$), polynomially, or remain bounded as $k \to \infty$?
+\end{openproblem}
+
+\begin{openproblem}[Off-Diagonal Resolution of the Master R\'enyi-2 Purity Conjecture for $k \ge 2$]
+Theorem~\ref{thm:rigidity-purity}(b) proves that diagonal trace averaging alone cannot force $\Tr(\rho^2) > \frac{1}{k+1}$ for any $k \ge 2$. Can the off-diagonal $k\times k$ principal minor inequalities of $V_S^\dagger |Z_-|^{-1} V_S \preceq U_S^\dagger Z_+^{-1} U_S$ (and its right-inverse contraction generalization \eqref{eq:right-inv}) be combined with Schur--Horn or exterior-power spectral bounds to prove $\Tr(\rho^2) \le \frac{1}{k+1} \implies k$-antidistinguishable for all $k \ge 2$?
+\end{openproblem}
+
+\begin{openproblem}[Sharp Fixed-Dimension Asymptotic Constants for $d \ge k + 1$]
+Theorem~\ref{thm:fixed-d}(b) determines $1 - \copt^{\C}(n, k; d) = \Theta_{d,k}(n^{-1/(d-1)})$ for all $d \ge k + 1$. Does $\lim_{n\to\infty} n^{1/(d-1)}(1 - \copt^{\C}(n, k; d))$ depend strictly on $k \in \{1, \dots, d - 1\}$, or does it coincide with the $k = 1$ constant for every fixed $d \ge k + 1$?
+\end{openproblem}
+
+{\raggedright
+\begin{thebibliography}{10}
+\bibitem{PBR12}
+M.~F.~Pusey, J.~Barrett, and T.~Rudolph,
+\emph{On the reality of the quantum state},
+Nature Physics \textbf{8}, 475--478 (2012).
+
+\bibitem{BJOP14}
+S.~Bandyopadhyay, R.~Jain, J.~Oppenheim, and C.~Perry,
+\emph{Conclusive exclusion of quantum states},
+Physical Review A \textbf{89}, 022336 (2014).
+
+\bibitem{Heinosaari2018}
+T.~Heinosaari and O.~Kerppo,
+\emph{Antidistinguishability of pure quantum states},
+Journal of Physics A: Mathematical and Theoretical \textbf{51}, 365303 (2018).
+
+\bibitem{Johnston2025}
+N.~Johnston, V.~Russo, and J.~Sikora,
+\emph{Tight bounds for antidistinguishability and circulant sets of pure quantum states},
+Quantum \textbf{9}, 1622 (2025).
+
+\bibitem{Eriksson2026Asymp}
+L.~Eriksson,
+\emph{Exact two-sided $\Theta(1/\ln n)$ asymptotic law and unconditional convergence $\lim \copt(n) = 1$ for quantum state antidistinguishability},
+AIRR Science Preprint \texttt{ARR-2026-417E7GZQZC82YSPM} (2026).
+
+\bibitem{Eriksson2026Complex}
+L.~Eriksson,
+\emph{Complex spherical-code lifting, exact real-vs.-complex quadratic separation, and the fixed-dimension phase transition for quantum state antidistinguishability},
+AIRR Science Preprint \texttt{ARR-2026-2MT65J6ERH8PWV8Q} (2026).
+
+\bibitem{Eriksson2026KAnti}
+L.~Eriksson,
+\emph{Exact quantum $k$-antidistinguishability ($k$-state exclusion): Cauchy--Binet hypersimplex criterion, full-spark Grassmannian collapse, and the complete $(n, k)$ phase transition},
+AIRR Science Preprint \texttt{ARR-2026-1K20N0WC7W89YSCZ} (2026).
+\end{thebibliography}
+}
+
+\end{document}

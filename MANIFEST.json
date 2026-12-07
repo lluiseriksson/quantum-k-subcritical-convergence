@@ -1,0 +1,106 @@
+{
+  "all_verified": true,
+  "checks_passed": 16,
+  "checks_total": 16,
+  "results": {
+    "C01_right_inverse_duality_exact": {
+      "r2_k2_schur_and_WS_dual_match": true,
+      "r1_k2_affine_contraction": true
+    },
+    "C02_cramer_stage1_annihilation_exact": {
+      "max_cramer_coeff_le_1": "1",
+      "best_det": "8",
+      "all_6_exact": true
+    },
+    "C03_qr_backward_substitution_exact": {
+      "k_prime_2_to_10_exact_qr_recursion": 9
+    },
+    "C04_sharp_k2_pivot_radius_exact": {
+      "B_1_2_sq": 5,
+      "B_2_2_sq": 8,
+      "gain_over_general_bound": "16x"
+    },
+    "C05_universal_truncation_constant_8ln2": {
+      "8ln2_bracket": "(5.54517, 5.54518)",
+      "kappa_star_bracket": "(5.2883, 5.2884)",
+      "k2_upper_const_lt": "42.31"
+    },
+    "C06_woodbury_csw_constants_exact": {
+      "k=1": ">517/2500",
+      "k=2": ">2379/10000",
+      "k=3": ">101/400",
+      "k=4": ">2613/10000",
+      "k=10": ">1403/5000",
+      "k->inf": "(0.29755, 0.29756)"
+    },
+    "C07_D4_complex_woodbury_k2_k3_exact": {
+      "D4_vectors": 24,
+      "max_re": "1/2",
+      "max_abs2_at_half": "1/2",
+      "k2_all_276_pairs_certified": true
+    },
+    "C08_E8_complex_woodbury_k2_k3_exact": {
+      "E8_vectors": 240,
+      "all_28680_pairs_max_re": "1/2",
+      "all_half_pairs_max_abs2": "1/2",
+      "k2_c_ub_sq": "25/32"
+    },
+    "C09_leech_and_higher_lattices_k2_to_k4": {
+      "K12_C_k2": "b2=2/11,c_ub_sq=103/121",
+      "K12_C_k3": "b2=1/5,c_ub_sq=21/25",
+      "K12_C_k4": "b2=4/19,c_ub_sq=301/361",
+      "BW16_C_k2": "b2=1/7,c_ub_sq=43/49",
+      "BW16_C_k3": "b2=3/19,c_ub_sq=313/361",
+      "BW16_C_k4": "b2=1/6,c_ub_sq=31/36",
+      "Leech_C_k2": "b2=1/10,c_ub_sq=91/100",
+      "Leech_C_k3": "b2=1/9,c_ub_sq=73/81",
+      "Leech_C_k4": "b2=2/17,c_ub_sq=259/289"
+    },
+    "C10_fixed_dimension_cliff_and_scaling": {
+      "fixed_d_2_to_12_verified": 11,
+      "quadratic_ratio": 2
+    },
+    "C11_ball_rigidity_identity_exact": {
+      "ball_rigidity_rational_grid_verified": 375
+    },
+    "C12_diagonal_purity_barrier_exact": {
+      "cubic_identities": 6,
+      "min_bracket": "(0.4641, 0.4642)/k",
+      "k2_exact_quarter_lt_third": true
+    },
+    "C13_explicit_k2_finite_n_thresholds": {
+      "k2_asymptotic_const_lt": "44.37",
+      "k2_eps_half_exp_lt": 89,
+      "k2_eps_quarter_exp_lt": 178
+    },
+    "C14_subcritical_corridor_ratios": {
+      "k1_self_contained_corridor_lt": "25.58x",
+      "k2_self_contained_corridor_lt": "177.84x"
+    },
+    "C15_titu_minkowski_ellipsoid_convolution_exact": {
+      "titu_ellipsoid_cases_verified": 108
+    },
+    "C16_ast_purity_audit": {
+      "violations": [],
+      "ast_clean": true
+    }
+  },
+  "files": {
+    "verify_k_subcritical_convergence.py": {
+      "sha256": "c44ca6b001d16f733f7b67d0b4c7f75197d999e69c6ddffabd34ff5d1d540bc6",
+      "bytes": 29255
+    },
+    "lean/QuantumKSubcriticalConvergence.lean": {
+      "sha256": "29bd19e23c662a792e203a02b81dfbd55a42b05586c772fd9bcdb4e77b452eaa",
+      "bytes": 26195
+    },
+    "tests/test_adversarial.py": {
+      "sha256": "2a82060cfdc0f9e1fcf956da62286528b9c349064554723de134fcb4e8f7f540",
+      "bytes": 11438
+    },
+    "scripts/generate_figures.py": {
+      "sha256": "e1debed7b99dfcdaa2614246b291af979bdb6ff0f88d601dbf999c247b672782",
+      "bytes": 10689
+    }
+  }
+}
